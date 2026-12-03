@@ -1,0 +1,34 @@
+{
+  "_avertissement": "DONNÉES DE DÉMONSTRATION — avis fictifs rédigés par l'équipe pour montrer le tri par thèmes (CDC §2.3). La note et le nombre d'avis affichés restent ceux du JSON réel.",
+  "300219": [
+    { "id": "c1", "note": 5, "themes": ["confort"], "niveau": "debutant", "texte": "Confortables dès la première séance de tennis, pas d'ampoule après deux heures." },
+    { "id": "c2", "note": 5, "themes": ["durabilite", "lavage"], "niveau": "neutre", "texte": "Après une vingtaine de lavages, le talon tient toujours et la couleur n'a pas bougé." },
+    { "id": "c3", "note": 4, "themes": ["taille"], "niveau": "debutant", "texte": "Je fais du 42 et j'ai pris le 39/42 : ça tombe juste, un peu serré au début." },
+    { "id": "c4", "note": 5, "themes": ["confort", "maintien"], "niveau": "expert", "texte": "Bon maintien de la voûte plantaire sur les déplacements latéraux au squash." },
+    { "id": "c5", "note": 4, "themes": ["prix"], "niveau": "neutre", "texte": "Le lot de 3 à ce prix-là, difficile de trouver mieux pour jouer deux fois par semaine." },
+    { "id": "c6", "note": 5, "themes": ["durabilite"], "niveau": "expert", "texte": "Les renforts sous les orteils résistent bien aux arrêts brusques sur terre battue." },
+    { "id": "c7", "note": 4, "themes": ["lavage"], "niveau": "neutre", "texte": "Passent en machine sans problème, sèchent assez vite." },
+    { "id": "c8", "note": 5, "themes": ["confort"], "niveau": "debutant", "texte": "Douces et épaisses aux bons endroits, je les mets aussi pour courir." },
+    { "id": "c9", "note": 3, "themes": ["taille"], "niveau": "neutre", "texte": "Entre deux tailles, j'aurais dû prendre la plus grande : la tige serre un peu le mollet." },
+    { "id": "c10", "note": 5, "themes": ["maintien"], "niveau": "expert", "texte": "Ne glissent pas dans la chaussure, même en fin de match." },
+    { "id": "c11", "note": 5, "themes": ["prix", "durabilite"], "niveau": "neutre", "texte": "Rachetées pour la troisième fois, toujours la même qualité." },
+    { "id": "c12", "note": 4, "themes": ["confort"], "niveau": "debutant", "texte": "Agréables, un peu chaudes en plein été." }
+  ],
+  "342976": [
+    { "id": "v1", "note": 5, "themes": ["polyvalence"], "niveau": "debutant", "texte": "Mon premier gravel : je fais du chemin le week-end et du trajet maison-travail en semaine." },
+    { "id": "v2", "note": 4, "themes": ["freinage"], "niveau": "neutre", "texte": "Freinage rassurant dans les descentes de chemin, on dose facilement." },
+    { "id": "v3", "note": 5, "themes": ["confort"], "niveau": "debutant", "texte": "Position plus relevée qu'un vélo de route, je n'ai pas mal au dos après 60 km." },
+    { "id": "v4", "note": 4, "themes": ["transmission"], "niveau": "expert", "texte": "Le 1x12 avec la cassette 11-44 passe les rampes à 12 %, l'écart entre pignons se sent sur le plat." },
+    { "id": "v5", "note": 4, "themes": ["poids"], "niveau": "expert", "texte": "Un peu lourd face à un cadre carbone, mais rien de gênant chargé en bikepacking." },
+    { "id": "v6", "note": 5, "themes": ["taille"], "niveau": "debutant", "texte": "1,74 m, j'ai suivi le guide et pris le M : parfait." },
+    { "id": "v7", "note": 4, "themes": ["montage"], "niveau": "neutre", "texte": "Livré presque monté, il a fallu régler le cintre et serrer les pédales." },
+    { "id": "v8", "note": 5, "themes": ["polyvalence", "pneus"], "niveau": "neutre", "texte": "Les pneus de 45 accrochent bien sur le gravier sec, roulent correctement sur route." },
+    { "id": "v9", "note": 3, "themes": ["pneus"], "niveau": "expert", "texte": "Passage en tubeless conseillé : j'ai crevé deux fois en chambre à air sur silex." },
+    { "id": "v10", "note": 5, "themes": ["confort", "freinage"], "niveau": "neutre", "texte": "Très bon rapport qualité-prix en promotion, fourche carbone agréable sur les chemins." }
+  ],
+  "_themes": {
+    "confort": "Confort", "durabilite": "Durabilité", "lavage": "Lavage", "taille": "Choix de la taille", "maintien": "Maintien",
+    "prix": "Prix", "polyvalence": "Polyvalence", "freinage": "Freinage", "transmission": "Transmission", "poids": "Poids",
+    "montage": "Montage à réception", "pneus": "Pneus"
+  }
+}

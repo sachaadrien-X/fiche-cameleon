@@ -1,0 +1,374 @@
+@import "tailwindcss";
+
+/* Charte relevée sur decathlon.fr (CDC §7). Prototype NON officiel. */
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-cobalt: #3643ba;
+  --color-cobalt-survol: #313daa;
+  --color-menthe: #7affa6;
+  --color-gris-fond: #f5f4f5;
+  --color-ardoise: #1a2a34;
+  --color-texte-2: #4e5d6b;
+  --color-texte-2-sombre: #b3bac3;
+  --color-succes: #378d2e;
+  --color-alerte: #d70321;
+}
+
+/* 3 paliers de thème (CDC §7). Les variables sémantiques garantissent les paires de contraste testées. */
+:root,
+[data-palier="quotidien"] {
+  --fond: #ffffff;
+  --section: #ffffff;
+  --carte: #f5f4f5;
+  --texte: #000000;
+  --texte-2: #4e5d6b;
+  --accent-fond: #7affa6;
+  --accent-texte: #000000;
+  --lien: #3643ba;
+  --focus: #3643ba;
+  --cta-fond: #3643ba;
+  --cta-fond-survol: #313daa;
+  --cta-texte: #ffffff;
+  --bord: #d9dde1;
+}
+[data-palier="polyvalent"] {
+  --fond: #ffffff;
+  --section: #ffffff;
+  --carte: #f5f4f5;
+  --texte: #000000;
+  --texte-2: #4e5d6b;
+  --accent-fond: #3643ba;
+  --accent-texte: #ffffff;
+  --lien: #3643ba;
+  --focus: #3643ba;
+  --cta-fond: #3643ba;
+  --cta-fond-survol: #313daa;
+  --cta-texte: #ffffff;
+  --bord: #d9dde1;
+}
+/* Produit technique : même page claire et épurée, accent ardoise (la métamorphose passe par le contenu, pas par un thème sombre). */
+[data-palier="technique"] {
+  --fond: #ffffff;
+  --section: #ffffff;
+  --carte: #f5f4f5;
+  --texte: #000000;
+  --texte-2: #4e5d6b;
+  --accent-fond: #1a2a34;
+  --accent-texte: #ffffff;
+  --lien: #3643ba;
+  --focus: #3643ba;
+  --cta-fond: #3643ba;
+  --cta-fond-survol: #313daa;
+  --cta-texte: #ffffff;
+  --bord: #d9dde1;
+}
+/* Carte toujours claire : prix barré rouge et alertes uniquement ici (CDC §7, interdits). */
+.carte-claire {
+  --texte: #000000;
+  --texte-2: #4e5d6b;
+  --lien: #3643ba;
+  --focus: #3643ba;
+  --cta-fond: #3643ba;
+  --cta-fond-survol: #313daa;
+  --cta-texte: #ffffff;
+  --carte: #f5f4f5;
+  --bord: #d9dde1;
+  background: #ffffff;
+  color: #000000;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: var(--taille-base, 16px);
+  line-height: var(--interligne, 1.5);
+}
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+}
+body.police-lisible {
+  font-family: Verdana, Tahoma, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 20px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  background: var(--cta-fond);
+  color: var(--cta-texte);
+  transition: background 0.15s;
+}
+.btn-cta:hover:not(:disabled) {
+  background: var(--cta-fond-survol);
+}
+.btn-cta:disabled {
+  background: #d9dde1;
+  color: #4e5d6b;
+  cursor: not-allowed;
+}
+.btn-secondaire {
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 600;
+  border: 2px solid var(--texte);
+  color: var(--texte);
+  background: transparent;
+}
+
+.puce {
+  border-radius: 999px;
+  padding: 6px 14px;
+  border: 1px solid var(--bord);
+  font-weight: 600;
+  font-size: 14px;
+}
+.puce[aria-pressed="true"],
+.puce[aria-checked="true"] {
+  background: var(--accent-fond);
+  color: var(--accent-texte);
+  border-color: var(--accent-fond);
+}
+
+/* ---------- Composants épurés ---------- */
+.filet {
+  border-top: 1px solid var(--bord);
+}
+.chapitre {
+  border-top: 1px solid var(--bord);
+  padding-block: 2rem;
+  scroll-margin-top: 5rem;
+}
+.titre-chapitre {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 640px) {
+  .titre-chapitre {
+    font-size: 1.5rem;
+  }
+}
+.surtitre {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texte-2);
+}
+.discret {
+  color: var(--texte-2);
+}
+.chiffre {
+  font-size: 1.75rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Divulgation : la profondeur se choisit en lisant (piste 1). */
+.divulgation > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--lien);
+  min-height: 44px;
+}
+.divulgation > summary::-webkit-details-marker {
+  display: none;
+}
+.divulgation > summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s;
+}
+.divulgation[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+.divulgation > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.accordeon > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 1rem;
+  min-height: 44px;
+}
+.accordeon > summary::-webkit-details-marker {
+  display: none;
+}
+.accordeon > summary::after {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.accordeon[open] > summary::after {
+  transform: rotate(-135deg);
+}
+.accordeon + .accordeon {
+  border-top: 1px solid var(--bord);
+}
+
+/* Puces de choix (usage, questions, thèmes d'avis). */
+.choix {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  border-radius: 999px;
+  padding: 0 16px;
+  border: 1px solid var(--bord);
+  background: #ffffff;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: border-color 0.15s, background 0.15s;
+}
+.choix:hover {
+  border-color: var(--texte);
+}
+.choix[aria-pressed="true"],
+.choix[aria-checked="true"],
+.choix[aria-expanded="true"] {
+  background: var(--accent-fond);
+  color: var(--accent-texte);
+  border-color: var(--accent-fond);
+}
+.champ {
+  border: 1px solid #8996a2;
+  border-radius: 8px;
+  padding: 0 12px;
+  height: 44px;
+  background: #ffffff;
+  color: #000000;
+  font-variant-numeric: tabular-nums;
+}
+.champ:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.taille {
+  min-width: 3.25rem;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--bord);
+  background: #ffffff;
+  font-weight: 600;
+  position: relative;
+}
+.taille:hover:not(:disabled) {
+  border-color: #000000;
+}
+.taille[aria-pressed="true"] {
+  border: 2px solid #000000;
+}
+.taille:disabled {
+  color: #8996a2;
+  text-decoration: line-through;
+  background: #f5f4f5;
+  cursor: not-allowed;
+}
+.pastille-conseil {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  border-radius: 999px;
+  background: #7affa6;
+  color: #000000;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 6px;
+}
+.reponse {
+  border-left: 3px solid var(--accent-fond);
+  padding: 0.25rem 0 0.25rem 1rem;
+}
+.citation {
+  border-left: 2px solid var(--bord);
+  padding-left: 0.75rem;
+  color: var(--texte-2);
+  font-size: 0.875rem;
+}
+.apparition {
+  animation: apparition 0.35s ease-out;
+}
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.lien {
+  color: var(--lien);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: -9999px;
+}
+.lien-evitement:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 50;
+  background: #ffffff;
+  color: #000000;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --bord: currentColor;
+  }
+  .puce {
+    border-width: 2px;
+  }
+}

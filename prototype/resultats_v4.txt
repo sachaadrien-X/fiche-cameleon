@@ -1,0 +1,106 @@
+
+### Chaussettes RS 100  (prix réf. 3.79 €, thème quotidien)
+  axes     {'T': 0.11, 'E': 0.21, 'S': 0.3, 'D': 0.09, 'C': 0.4}
+  debutant  ['BeneficesSimples', 'AvisParThemes', 'TestsQualite', 'SelecteurContexte']
+  neutre    ['BeneficesSimples', 'AvisParThemes', 'TestsQualite', 'SelecteurContexte']
+  expert    ['BeneficesSimples', 'AvisParThemes', 'TestsQualite', 'SelecteurContexte']
+  épuré     ['BeneficesSimples', 'AvisParThemes', 'TestsQualite']
+
+### Vélo GRVL AF  (prix réf. 1349.99 €, thème technique)
+  axes     {'T': 0.89, 'E': 0.95, 'S': 1.0, 'D': 1.0, 'C': 1.0}
+  debutant  ['CalculateurTailleCycliste', 'SelecteurContexte', 'SpecsEnSensations', 'ReglagesUsage', 'CycleDeVie', 'AccessoiresCites', 'Glossaire']
+  neutre    ['CalculateurTailleCycliste', 'SelecteurContexte', 'ReglagesUsage', 'CycleDeVie', 'SpecsEnSensations', 'AccessoiresCites', 'Composants']
+  expert    ['CalculateurTailleCycliste', 'SelecteurContexte', 'ReglagesUsage', 'CycleDeVie', 'Composants', 'AccessoiresCites', 'SpecsParTaille']
+  épuré     ['SpecsEnSensations', 'CalculateurTailleCycliste', 'SelecteurContexte']
+
+### Gourde 5 €  (prix réf. 5 €, thème polyvalent)
+  axes     {'T': 0.36, 'E': 0.24, 'S': 0.0, 'D': 0.14, 'C': 0.1}
+  debutant  ['AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  neutre    ['AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  expert    ['AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  épuré     ['AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+
+### Casque vélo 50 €  (prix réf. 50 €, thème polyvalent)
+  axes     {'T': 0.57, 'E': 0.52, 'S': 0.7, 'D': 0.34, 'C': 0.3}
+  debutant  ['AvisParThemes', 'GuideTaille', 'SpecsEnSensations', 'BeneficesSimples', 'TestsQualite', 'SelecteurContexte']
+  neutre    ['AvisParThemes', 'GuideTaille', 'TestsQualite', 'SelecteurContexte', 'SpecsEnSensations', 'BeneficesSimples']
+  expert    ['AvisParThemes', 'GuideTaille', 'Composants', 'TestsQualite', 'SelecteurContexte', 'BeneficesSimples']
+  épuré     ['AvisParThemes', 'GuideTaille', 'SpecsEnSensations']
+
+### Tente 2 places 200 €  (prix réf. 200 €, thème polyvalent)
+  axes     {'T': 0.73, 'E': 0.7, 'S': 0.0, 'D': 0.54, 'C': 0.3}
+  debutant  ['SpecsEnSensations', 'AvisParThemes', 'BeneficesSimples', 'Glossaire', 'AccessoiresCites', 'TestsQualite', 'SelecteurContexte']
+  neutre    ['AvisParThemes', 'SpecsEnSensations', 'AccessoiresCites', 'TestsQualite', 'SelecteurContexte', 'Composants', 'CycleDeVie']
+  expert    ['AvisParThemes', 'Composants', 'AccessoiresCites', 'TestsQualite', 'SelecteurContexte', 'CycleDeVie']
+  épuré     ['SpecsEnSensations', 'AvisParThemes', 'AccessoiresCites']
+
+### Chaussures running 100 €  (prix réf. 100 €, thème polyvalent)
+  axes     {'T': 0.61, 'E': 0.61, 'S': 0.7, 'D': 0.14, 'C': 0.2}
+  debutant  ['AvisParThemes', 'GuideTaille', 'SpecsEnSensations', 'BeneficesSimples', 'TestsQualite']
+  neutre    ['AvisParThemes', 'GuideTaille', 'TestsQualite', 'SpecsEnSensations', 'BeneficesSimples']
+  expert    ['AvisParThemes', 'GuideTaille', 'Composants', 'TestsQualite']
+  épuré     ['AvisParThemes', 'GuideTaille', 'SpecsEnSensations']
+
+### Chambre à air 6 €  (prix réf. 6 €, thème polyvalent)
+  axes     {'T': 0.4, 'E': 0.26, 'S': 0.0, 'D': 0.14, 'C': 0.8}
+  debutant  ['SelecteurContexte', 'ReglagesUsage', 'AvisParThemes', 'TestsQualite', 'BeneficesExpliques']
+  neutre    ['SelecteurContexte', 'ReglagesUsage', 'AvisParThemes', 'TestsQualite', 'BeneficesSimples', 'CaracteristiquesBrutes']
+  expert    ['SelecteurContexte', 'ReglagesUsage', 'AvisParThemes', 'TestsQualite', 'BeneficesSimples', 'CaracteristiquesBrutes']
+  épuré     ['SelecteurContexte', 'ReglagesUsage', 'AvisParThemes']
+
+### Montre GPS 250 €  (prix réf. 250 €, thème technique)
+  axes     {'T': 0.81, 'E': 0.73, 'S': 0.0, 'D': 0.14, 'C': 0.3}
+  debutant  ['AvisParThemes', 'BeneficesExpliques', 'SelecteurContexte', 'TestsQualite']
+  neutre    ['AvisParThemes', 'Composants', 'SelecteurContexte', 'TestsQualite', 'BeneficesExpliques']
+  expert    ['AvisParThemes', 'Composants', 'SelecteurContexte', 'TestsQualite']
+  épuré     ['AvisParThemes', 'SelecteurContexte', 'TestsQualite']
+
+Transaction (vélo) : {'options': [('8766974', 'XS'), ('8766974', 'S'), ('8766974', 'M'), ('8766974', 'L'), ('8766974', 'XL')], 'exclues': [('8766974', 'XXL')], 'livraison': {('8766974', 'XS'): 'magasin seulement', ('8766974', 'S'): '11 j', ('8766974', 'M'): '2 j', ('8766974', 'L'): '11 j', ('8766974', 'XL'): '2 j'}, 'cta': 'Ajouter au panier'}
+Sensations (vélo) :
+   - Fourche en carbone : matériau composite, plus léger que l'acier à rigidité égale.  | source « La fourche du GRVL AF est en carbone pour la rigidité et le dynamisme, » (functionalities[2])
+   - Flare : le bas du cintre s'écarte vers l'extérieur.  | source « Le flare de 16º est idéal pour la pratique du gravel afin de garder un » (functionalities[3])
+   - Un seul plateau à l'avant : toutes les vitesses se passent avec une seule manette.  | source « Ce vélo est équipé d'une transmission SRAM APEX mono plateau et 12 vit » (functionalities[4])
+   - Freins hydrauliques : un liquide transmet l'effort du levier jusqu'aux plaquettes.  | source « L'actionnement simultané de deux patins combinés à des possibilités de » (functionalities[5])
+   - Pneus de 45 mm de section : plus larges qu'un pneu de route courant (25 à 32 mm).  | source « Pneus Hutchinson Touareg 45x700mm » (functionalities[7])
+Sensations (chaussettes) : ['bouclette']
+
+Trace (vélo, neutre, blocs de base) :
+   CalculateurTailleCycliste  score=1.0  retenu
+   GuideTaille                score=None  donnée absente : pointure exacte, mensuration, capacité ou taille lettre
+   SelecteurContexte          score=1.0  retenu
+   ReglagesUsage              score=0.97  retenu
+   AccessoiresCites           score=0.8  retenu  [marginal]
+   CycleDeVie                 score=0.969  retenu
+   TestsQualite               score=0.446  hors budget de base (5 places)  [marginal]
+   BeneficesSimples           score=0.4  hors budget de base (5 places)  [marginal]
+   AvisParThemes              score=0.757  hors budget de base (5 places)  [marginal]
+   ImpactCO2                  score=None  donnée absente : CO₂e cohérent
+   exemple de faits : {'pression': {'valeur': '[2.5, 3.5, "bar"]', 'chemin': 'functionalities', 'methode': 'regex bar|psi'}, 'charge_max': {'valeur': '110', 'chemin': 'usageRestriction', 'methode': 'regex'}}
+
+== Vérifications ==
+Contrats : tous respectés
+Invariants + oracle (réels + calibration) : 0 produit(s) en échec
+1 000 JSON aléatoires via l'adaptateur : aucun échec | part T ≥ 0,4 : 0.425 | tout épuisé : 0.119
+Cas adverses (vrais JSON modifiés) : OK
+Trace : OK
+Promotion via adaptateur : OK
+Calculateur de taille (13 cas) : OK
+Mutants détectés : 8/8
+   ✓ M1 calculateur jamais affiché (importance 0)
+   ✓ M2 cycle de vie partout
+   ✓ M3 tests qualité jamais éligibles
+   ✓ M4 seuil τ ignoré
+   ✓ M5 une seule place de base
+   ✓ M6 Composants inversé
+   ✓ M7 Sensations croît avec l'expertise
+   ✓ M8 réglages jamais éligibles
+
+== Stabilité (CDC §5.8.7) ==
+Déterminisme à empreinte gelée (JSON mélangés, 20 répétitions) : 100 % identiques
+Stabilité aux données (8 produits) [vues modifiées, dont dérive de classement] : {'prix -10 %': (0.0, 0.0), 'prix +10 %': (0.0, 0.0), 'avis +1': (0.0, 0.0), 'avis +20 %': (0.0, 0.0), 'fonctionnalité +1': (0.156, 0.0), 'spec +1': (0.0, 0.0), 'contexte +1': (0.094, 0.0)} → OK (≤ 10 %)
+Stabilité aux données (500 JSON aléatoires) [vues modifiées, dont dérive de classement] : {'prix -10 %': (0.006, 0.006), 'prix +10 %': (0.002, 0.002), 'avis +1': (0.018, 0.018), 'avis +20 %': (0.0, 0.0), 'fonctionnalité +1': (0.061, 0.011), 'spec +1': (0.052, 0.006), 'contexte +1': (0.129, 0.001)} → OK (≤ 10 %)
+Bascules de niveau « de justesse » : ['Gourde 5 €', 'Tente 2 places 200 €', 'Chambre à air 6 €']
+Diagnostic de réglage (pas un indicateur utilisateur) — paramètres continus ±20 % simultanés : 41.6% des vues changent, 5.2% de plus d'un échange
+Paramètres continus les plus influents : [('tau', 10), ('niveau_t2', 7), ('niveau_t1', 5), ('T_ref_fonc', 5), ('T_ref_specs', 5), ('plancher_accessoires', 5)]
+Budget discret n_base (part des pages modifiées) : {4: 0.344, 6: 0.156}
+Empreinte des réglages : fc456e970cee9f89

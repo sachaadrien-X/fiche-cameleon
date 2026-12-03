@@ -1,0 +1,52 @@
+
+### Chaussettes de sport hautes rs 100  (prix réf. 3.79 €)
+  axes    {'T': 0.11, 'E': 0.21, 'S': 0.3, 'D': 0.09, 'C': 0.4}
+  débutant ['BeneficesSimples', 'AvisParThemes', 'TestsQualite', 'SelecteurContexte']
+  neutre   ['BeneficesSimples', 'AvisParThemes', 'TestsQualite', 'SelecteurContexte']
+  expert   ['BeneficesSimples', 'AvisParThemes', 'TestsQualite', 'SelecteurContexte']
+  épuré    ['BeneficesSimples', 'AvisParThemes', 'TestsQualite']
+
+### Vélo gravel SRAM Apex 1x12v, GRVL AF Beige  (prix réf. 1349.99 €)
+  axes    {'T': 0.89, 'E': 0.95, 'S': 1.0, 'D': 1.0, 'C': 1.0}
+  débutant ['CalculateurTailleCycliste', 'SelecteurContexte', 'PlagePression', 'CycleDeVie', 'SpecsEnSensations', 'CalculCharge', 'AvisParThemes', 'AccessoiresCites']
+  neutre   ['CalculateurTailleCycliste', 'SelecteurContexte', 'PlagePression', 'CycleDeVie', 'CalculCharge', 'AvisParThemes', 'AccessoiresCites']
+  expert   ['CalculateurTailleCycliste', 'SelecteurContexte', 'PlagePression', 'CycleDeVie', 'Composants', 'CalculCharge', 'AvisParThemes', 'SpecsParTaille', 'AccessoiresCites']
+  épuré    ['CalculateurTailleCycliste', 'SelecteurContexte', 'PlagePression']
+
+### Gourde 5 €  (prix réf. 5 €)
+  axes    {'T': 0.36, 'E': 0.24, 'S': 0.0, 'D': 0.14, 'C': 0.1}
+  débutant ['AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  neutre   ['AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  expert   ['AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  épuré    ['AvisParThemes', 'BeneficesSimples', 'TestsQualite']
+
+### Casque vélo 50 €  (prix réf. 50 €)
+  axes    {'T': 0.57, 'E': 0.52, 'S': 0.7, 'D': 0.34, 'C': 0.3}
+  débutant ['AvisParThemes', 'GuideTaille', 'BeneficesSimples', 'TestsQualite', 'SpecsEnSensations', 'SelecteurContexte']
+  neutre   ['AvisParThemes', 'GuideTaille', 'TestsQualite', 'SelecteurContexte', 'BeneficesSimples', 'Composants']
+  expert   ['AvisParThemes', 'GuideTaille', 'TestsQualite', 'Composants', 'SelecteurContexte', 'BeneficesSimples']
+  épuré    ['AvisParThemes', 'GuideTaille', 'TestsQualite']
+
+### Tente 2 places 200 €  (prix réf. 200 €)
+  axes    {'T': 0.73, 'E': 0.7, 'S': 0.6, 'D': 0.54, 'C': 0.3}
+  débutant ['AvisParThemes', 'SpecsEnSensations', 'BeneficesSimples', 'GuideTaille', 'AccessoiresCites', 'TestsQualite', 'SelecteurContexte']
+  neutre   ['AvisParThemes', 'GuideTaille', 'Composants', 'AccessoiresCites', 'TestsQualite', 'SelecteurContexte', 'CycleDeVie']
+  expert   ['AvisParThemes', 'Composants', 'GuideTaille', 'AccessoiresCites', 'TestsQualite', 'SelecteurContexte', 'CycleDeVie']
+  épuré    ['AvisParThemes', 'GuideTaille', 'SpecsEnSensations']
+
+### Chaussures running 100 €  (prix réf. 100 €)
+  axes    {'T': 0.61, 'E': 0.61, 'S': 0.7, 'D': 0.14, 'C': 0.2}
+  débutant ['AvisParThemes', 'GuideTaille', 'BeneficesSimples', 'SpecsEnSensations', 'TestsQualite']
+  neutre   ['AvisParThemes', 'GuideTaille', 'TestsQualite', 'Composants', 'BeneficesSimples']
+  expert   ['AvisParThemes', 'GuideTaille', 'Composants', 'TestsQualite']
+  épuré    ['AvisParThemes', 'GuideTaille', 'TestsQualite']
+
+### Chambre à air 6 €  (prix réf. 6 €)
+  axes    {'T': 0.4, 'E': 0.26, 'S': 0.0, 'D': 0.14, 'C': 0.8}
+  débutant ['SelecteurContexte', 'PlagePression', 'AvisParThemes', 'BeneficesSimples', 'TestsQualite']
+  neutre   ['SelecteurContexte', 'PlagePression', 'AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  expert   ['SelecteurContexte', 'PlagePression', 'AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  épuré    ['SelecteurContexte', 'PlagePression', 'AvisParThemes']
+
+Invariants : tous respectés
+Stabilité sous poids ±20 % : top-3 identique 67.5% · au plus 1 bloc échangé 95.7%

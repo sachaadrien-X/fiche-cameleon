@@ -1,0 +1,18 @@
+export const LIBELLES: Record<string, string> = {
+  CalculateurTailleCycliste: "Calculateur de taille",
+  GuideTaille: "Guide des tailles",
+  SelecteurContexte: "Votre pratique",
+  ReglagesUsage: "Les bons réglages",
+  AccessoiresCites: "Recommandé par le fabricant",
+  CycleDeVie: "Garantie et entretien",
+  TestsQualite: "Tests qualité",
+  BeneficesSimples: "Points forts",
+  AvisParThemes: "Avis par thèmes",
+  ImpactCO2: "Impact CO₂e",
+  SpecsEnSensations: "Ce que ça change pour vous",
+  Glossaire: "Lexique",
+  BeneficesExpliques: "Points forts expliqués",
+  Composants: "Composants",
+  SpecsParTaille: "Cotes par taille",
+  CaracteristiquesBrutes: "Caractéristiques",
+};

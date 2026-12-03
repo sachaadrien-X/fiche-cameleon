@@ -1,0 +1,65 @@
+
+### Chaussettes RS 100  (prix réf. 3.79 €, thème quotidien)
+  axes     {'T': 0.11, 'E': 0.21, 'S': 0.3, 'D': 0.09, 'C': 0.4}
+  debutant  ['BeneficesSimples', 'AvisParThemes', 'TestsQualite', 'SelecteurContexte']
+  neutre    ['BeneficesSimples', 'AvisParThemes', 'TestsQualite', 'SelecteurContexte']
+  expert    ['BeneficesSimples', 'AvisParThemes', 'TestsQualite', 'SelecteurContexte']
+  épuré     ['BeneficesSimples', 'AvisParThemes', 'TestsQualite']
+
+### Vélo GRVL AF  (prix réf. 1349.99 €, thème technique)
+  axes     {'T': 0.89, 'E': 0.95, 'S': 1.0, 'D': 1.0, 'C': 1.0}
+  debutant  ['CalculateurTailleCycliste', 'SelecteurContexte', 'SpecsEnSensations', 'PlagePression', 'CycleDeVie', 'CalculCharge', 'Glossaire']
+  neutre    ['CalculateurTailleCycliste', 'SelecteurContexte', 'PlagePression', 'CycleDeVie', 'SpecsEnSensations', 'CalculCharge', 'Composants']
+  expert    ['CalculateurTailleCycliste', 'SelecteurContexte', 'PlagePression', 'CycleDeVie', 'Composants', 'CalculCharge', 'SpecsParTaille']
+  épuré     ['CalculateurTailleCycliste', 'SelecteurContexte', 'SpecsEnSensations']
+
+### Gourde 5 €  (prix réf. 5 €, thème polyvalent)
+  axes     {'T': 0.36, 'E': 0.24, 'S': 0.0, 'D': 0.14, 'C': 0.1}
+  debutant  ['AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  neutre    ['AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  expert    ['AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  épuré     ['AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+
+### Casque vélo 50 €  (prix réf. 50 €, thème polyvalent)
+  axes     {'T': 0.57, 'E': 0.52, 'S': 0.7, 'D': 0.34, 'C': 0.3}
+  debutant  ['AvisParThemes', 'GuideTaille', 'SpecsEnSensations', 'BeneficesSimples', 'TestsQualite', 'SelecteurContexte']
+  neutre    ['AvisParThemes', 'GuideTaille', 'TestsQualite', 'SelecteurContexte', 'SpecsEnSensations', 'BeneficesSimples']
+  expert    ['AvisParThemes', 'GuideTaille', 'Composants', 'TestsQualite', 'SelecteurContexte', 'BeneficesSimples']
+  épuré     ['AvisParThemes', 'GuideTaille', 'SpecsEnSensations']
+
+### Tente 2 places 200 €  (prix réf. 200 €, thème polyvalent)
+  axes     {'T': 0.73, 'E': 0.7, 'S': 0.6, 'D': 0.54, 'C': 0.3}
+  debutant  ['SpecsEnSensations', 'AvisParThemes', 'BeneficesSimples', 'GuideTaille', 'Glossaire', 'AccessoiresCites', 'TestsQualite']
+  neutre    ['AvisParThemes', 'SpecsEnSensations', 'GuideTaille', 'AccessoiresCites', 'TestsQualite', 'SelecteurContexte', 'Composants']
+  expert    ['AvisParThemes', 'Composants', 'GuideTaille', 'AccessoiresCites', 'TestsQualite', 'SelecteurContexte']
+  épuré     ['AvisParThemes', 'SpecsEnSensations', 'GuideTaille']
+
+### Chaussures running 100 €  (prix réf. 100 €, thème polyvalent)
+  axes     {'T': 0.61, 'E': 0.61, 'S': 0.7, 'D': 0.14, 'C': 0.2}
+  debutant  ['AvisParThemes', 'GuideTaille', 'SpecsEnSensations', 'BeneficesSimples', 'TestsQualite']
+  neutre    ['AvisParThemes', 'GuideTaille', 'TestsQualite', 'SpecsEnSensations', 'BeneficesSimples']
+  expert    ['AvisParThemes', 'GuideTaille', 'Composants', 'TestsQualite']
+  épuré     ['AvisParThemes', 'GuideTaille', 'SpecsEnSensations']
+
+### Chambre à air 6 €  (prix réf. 6 €, thème polyvalent)
+  axes     {'T': 0.4, 'E': 0.26, 'S': 0.0, 'D': 0.14, 'C': 0.8}
+  debutant  ['SelecteurContexte', 'PlagePression', 'AvisParThemes', 'BeneficesSimples', 'TestsQualite']
+  neutre    ['SelecteurContexte', 'PlagePression', 'AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  expert    ['SelecteurContexte', 'PlagePression', 'AvisParThemes', 'TestsQualite', 'BeneficesSimples']
+  épuré     ['SelecteurContexte', 'PlagePression', 'AvisParThemes']
+
+Trace (vélo, neutre, extrait) :
+   {'bloc': 'CalculateurTailleCycliste', 'type': 'decision', 'eligible': True, 'score': 1.0, 'sources': {'type_guide': 'models[].skus[].size + functionalities', 'guide': 'functionalities'}, 'retenu': True, 'raison': 'retenu'}
+   {'bloc': 'GuideTaille', 'type': 'decision', 'eligible': False, 'score': None, 'sources': {'type_guide': 'models[].skus[].size + functionalities'}, 'retenu': False, 'raison': 'donnée absente'}
+   {'bloc': 'SelecteurContexte', 'type': 'neutre', 'eligible': True, 'score': 1.0, 'sources': {'contextes': 'sportDisciplines + lexique terrains'}, 'retenu': True, 'raison': 'retenu'}
+   {'bloc': 'PlagePression', 'type': 'decision', 'eligible': True, 'score': 0.97, 'sources': {'pression': 'functionalities'}, 'retenu': True, 'raison': 'retenu'}
+
+== Vérifications ==
+Contrats            : tous respectés
+Invariants (réels+calibration) : 0 produit(s) en échec
+Invariants (1 000 produits aléatoires) : aucun échec
+Promotion via adaptateur : OK
+Calculateur de taille (13 cas) : OK
+Robustesse adaptateur : OK
+Sensibilité (TOUS paramètres ±20 % simultanément) : 42.3% des pages changent d'au moins 1 bloc, 6.9% de plus d'un échange
+Paramètres les plus influents (seuls, ±20 %) : [('n_base', 18), ('plancher_accessoires', 6), ('tau', 4), ('niveau_t2', 4), ('plancher_charge', 3), ('plancher_contexte', 3)]

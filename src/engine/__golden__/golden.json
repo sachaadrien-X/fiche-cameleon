@@ -1024,6 +1024,7 @@
      "ReglagesUsage",
      "CycleDeVie",
      "AccessoiresCites",
+     "AvisParThemes",
      "Glossaire"
     ],
     "neutre/standard": [
@@ -1038,6 +1039,7 @@
      "CycleDeVie",
      "SpecsEnSensations",
      "AccessoiresCites",
+     "AvisParThemes",
      "Composants"
     ],
     "expert/standard": [
@@ -1052,7 +1054,8 @@
      "CycleDeVie",
      "Composants",
      "AccessoiresCites",
-     "SpecsParTaille"
+     "SpecsParTaille",
+     "AvisParThemes"
     ],
     "neutre/epure": [
      "Galerie",
@@ -1105,7 +1108,7 @@
       "score": 0.8,
       "retenu": true,
       "raison": "retenu",
-      "marginal": true
+      "marginal": false
      },
      {
       "bloc": "CycleDeVie",
@@ -1135,9 +1138,9 @@
       "bloc": "AvisParThemes",
       "eligible": true,
       "score": 0.757,
-      "retenu": false,
-      "raison": "hors budget de base (5 places)",
-      "marginal": true
+      "retenu": true,
+      "raison": "retenu",
+      "marginal": false
      },
      {
       "bloc": "ImpactCO2",
@@ -1235,7 +1238,7 @@
       "score": 0.8,
       "retenu": true,
       "raison": "retenu",
-      "marginal": true
+      "marginal": false
      },
      {
       "bloc": "CycleDeVie",
@@ -1265,9 +1268,9 @@
       "bloc": "AvisParThemes",
       "eligible": true,
       "score": 0.757,
-      "retenu": false,
-      "raison": "hors budget de base (5 places)",
-      "marginal": true
+      "retenu": true,
+      "raison": "retenu",
+      "marginal": false
      },
      {
       "bloc": "ImpactCO2",
@@ -1365,7 +1368,7 @@
       "score": 0.8,
       "retenu": true,
       "raison": "retenu",
-      "marginal": true
+      "marginal": false
      },
      {
       "bloc": "CycleDeVie",
@@ -1395,9 +1398,9 @@
       "bloc": "AvisParThemes",
       "eligible": true,
       "score": 0.757,
-      "retenu": false,
-      "raison": "hors budget de base (5 places)",
-      "marginal": true
+      "retenu": true,
+      "raison": "retenu",
+      "marginal": false
      },
      {
       "bloc": "ImpactCO2",
@@ -8336,7 +8339,8 @@
      "ReglagesUsage",
      "AccessoiresCites",
      "GuideTaille",
-     "TestsQualite"
+     "TestsQualite",
+     "BeneficesSimples"
     ],
     "neutre/standard": [
      "Galerie",
@@ -8348,7 +8352,8 @@
      "ReglagesUsage",
      "AccessoiresCites",
      "GuideTaille",
-     "TestsQualite"
+     "TestsQualite",
+     "BeneficesSimples"
     ],
     "expert/standard": [
      "Galerie",
@@ -8360,7 +8365,8 @@
      "ReglagesUsage",
      "AccessoiresCites",
      "GuideTaille",
-     "TestsQualite"
+     "TestsQualite",
+     "BeneficesSimples"
     ],
     "neutre/epure": [
      "Galerie",
@@ -10488,7 +10494,8 @@
      "ReglagesUsage",
      "AvisParThemes",
      "TestsQualite",
-     "BeneficesSimples"
+     "BeneficesSimples",
+     "GuideTaille"
     ],
     "neutre/standard": [
      "Galerie",
@@ -10500,7 +10507,8 @@
      "ReglagesUsage",
      "AvisParThemes",
      "TestsQualite",
-     "BeneficesSimples"
+     "BeneficesSimples",
+     "GuideTaille"
     ],
     "expert/standard": [
      "Galerie",
@@ -10512,7 +10520,8 @@
      "ReglagesUsage",
      "AvisParThemes",
      "TestsQualite",
-     "BeneficesSimples"
+     "BeneficesSimples",
+     "GuideTaille"
     ],
     "neutre/epure": [
      "Galerie",
@@ -10698,6 +10707,7 @@
      "AvisParThemes",
      "AccessoiresCites",
      "GuideTaille",
+     "TestsQualite",
      "BeneficesExpliques"
     ],
     "neutre/standard": [
@@ -10711,6 +10721,7 @@
      "AvisParThemes",
      "AccessoiresCites",
      "GuideTaille",
+     "TestsQualite",
      "Composants"
     ],
     "expert/standard": [
@@ -10724,7 +10735,8 @@
      "AvisParThemes",
      "AccessoiresCites",
      "GuideTaille",
-     "Composants"
+     "Composants",
+     "TestsQualite"
     ],
     "neutre/epure": [
      "Galerie",
@@ -22243,7 +22255,8 @@
      "AvisParThemes",
      "ReglagesUsage",
      "AccessoiresCites",
-     "GuideTaille"
+     "GuideTaille",
+     "TestsQualite"
     ],
     "neutre/standard": [
      "Galerie",
@@ -22256,6 +22269,7 @@
      "ReglagesUsage",
      "AccessoiresCites",
      "GuideTaille",
+     "TestsQualite",
      "Composants"
     ],
     "expert/standard": [
@@ -22269,6 +22283,7 @@
      "ReglagesUsage",
      "AccessoiresCites",
      "GuideTaille",
+     "TestsQualite",
      "Composants"
     ],
     "neutre/epure": [
@@ -34923,7 +34938,8 @@
      "AccessoiresCites",
      "TestsQualite",
      "GuideTaille",
-     "Composants"
+     "Composants",
+     "BeneficesSimples"
     ],
     "expert/standard": [
      "Galerie",
@@ -62575,6 +62591,7 @@
      "AccessoiresCites",
      "TestsQualite",
      "GuideTaille",
+     "BeneficesSimples",
      "Composants"
     ],
     "expert/standard": [
@@ -62588,7 +62605,8 @@
      "AccessoiresCites",
      "TestsQualite",
      "Composants",
-     "GuideTaille"
+     "GuideTaille",
+     "BeneficesSimples"
     ],
     "neutre/epure": [
      "Galerie",

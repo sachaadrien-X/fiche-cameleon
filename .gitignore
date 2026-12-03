@@ -20,3 +20,6 @@ venv/
 .env
 .env.*
 !.env.example
+
+# Captures d'écran de revue
+captures/

@@ -8,9 +8,9 @@
 
 ### Vélo GRVL AF  (prix réf. 1349.99 €, thème technique)
   axes     {'T': 0.89, 'E': 0.95, 'S': 1.0, 'D': 1.0, 'C': 1.0}
-  debutant  ['CalculateurTailleCycliste', 'SelecteurContexte', 'SpecsEnSensations', 'ReglagesUsage', 'CycleDeVie', 'AccessoiresCites', 'Glossaire']
-  neutre    ['CalculateurTailleCycliste', 'SelecteurContexte', 'ReglagesUsage', 'CycleDeVie', 'SpecsEnSensations', 'AccessoiresCites', 'Composants']
-  expert    ['CalculateurTailleCycliste', 'SelecteurContexte', 'ReglagesUsage', 'CycleDeVie', 'Composants', 'AccessoiresCites', 'SpecsParTaille']
+  debutant  ['CalculateurTailleCycliste', 'SelecteurContexte', 'SpecsEnSensations', 'ReglagesUsage', 'CycleDeVie', 'AccessoiresCites', 'AvisParThemes', 'Glossaire']
+  neutre    ['CalculateurTailleCycliste', 'SelecteurContexte', 'ReglagesUsage', 'CycleDeVie', 'SpecsEnSensations', 'AccessoiresCites', 'AvisParThemes', 'Composants']
+  expert    ['CalculateurTailleCycliste', 'SelecteurContexte', 'ReglagesUsage', 'CycleDeVie', 'Composants', 'AccessoiresCites', 'SpecsParTaille', 'AvisParThemes']
   épuré     ['SpecsEnSensations', 'CalculateurTailleCycliste', 'SelecteurContexte']
 
 ### Gourde 5 €  (prix réf. 5 €, thème polyvalent)
@@ -69,11 +69,11 @@ Trace (vélo, neutre, blocs de base) :
    GuideTaille                score=None  donnée absente : pointure exacte, mensuration, capacité ou taille lettre
    SelecteurContexte          score=1.0  retenu
    ReglagesUsage              score=0.97  retenu
-   AccessoiresCites           score=0.8  retenu  [marginal]
+   AccessoiresCites           score=0.8  retenu
    CycleDeVie                 score=0.969  retenu
    TestsQualite               score=0.446  hors budget de base (5 places)  [marginal]
    BeneficesSimples           score=0.4  hors budget de base (5 places)  [marginal]
-   AvisParThemes              score=0.757  hors budget de base (5 places)  [marginal]
+   AvisParThemes              score=0.757  retenu
    ImpactCO2                  score=None  donnée absente : CO₂e cohérent
    exemple de faits : {'pression': {'valeur': '[2.5, 3.5, "bar"]', 'chemin': 'functionalities', 'methode': 'regex bar|psi'}, 'charge_max': {'valeur': '110', 'chemin': 'usageRestriction', 'methode': 'regex'}}
 
@@ -98,9 +98,9 @@ Mutants détectés : 8/8
 == Stabilité (CDC §5.8.7) ==
 Déterminisme à empreinte gelée (JSON mélangés, 20 répétitions) : 100 % identiques
 Stabilité aux données (8 produits) [vues modifiées, dont dérive de classement] : {'prix -10 %': (0.0, 0.0), 'prix +10 %': (0.0, 0.0), 'avis +1': (0.0, 0.0), 'avis +20 %': (0.0, 0.0), 'fonctionnalité +1': (0.156, 0.0), 'spec +1': (0.0, 0.0), 'contexte +1': (0.094, 0.0)} → OK (≤ 10 %)
-Stabilité aux données (500 JSON aléatoires) [vues modifiées, dont dérive de classement] : {'prix -10 %': (0.006, 0.006), 'prix +10 %': (0.002, 0.002), 'avis +1': (0.018, 0.018), 'avis +20 %': (0.0, 0.0), 'fonctionnalité +1': (0.061, 0.011), 'spec +1': (0.052, 0.006), 'contexte +1': (0.129, 0.001)} → OK (≤ 10 %)
+Stabilité aux données (500 JSON aléatoires) [vues modifiées, dont dérive de classement] : {'prix -10 %': (0.007, 0.007), 'prix +10 %': (0.002, 0.002), 'avis +1': (0.018, 0.018), 'avis +20 %': (0.0, 0.0), 'fonctionnalité +1': (0.061, 0.011), 'spec +1': (0.052, 0.006), 'contexte +1': (0.129, 0.001)} → OK (≤ 10 %)
 Bascules de niveau « de justesse » : ['Gourde 5 €', 'Tente 2 places 200 €', 'Chambre à air 6 €']
-Diagnostic de réglage (pas un indicateur utilisateur) — paramètres continus ±20 % simultanés : 41.6% des vues changent, 5.2% de plus d'un échange
-Paramètres continus les plus influents : [('tau', 10), ('niveau_t2', 7), ('niveau_t1', 5), ('T_ref_fonc', 5), ('T_ref_specs', 5), ('plancher_accessoires', 5)]
-Budget discret n_base (part des pages modifiées) : {4: 0.344, 6: 0.156}
+Diagnostic de réglage (pas un indicateur utilisateur) — paramètres continus ±20 % simultanés : 39.2% des vues changent, 3.8% de plus d'un échange
+Paramètres continus les plus influents : [('tau', 10), ('niveau_t2', 7), ('niveau_t1', 5), ('T_ref_fonc', 5), ('T_ref_specs', 5), ('plancher_contexte', 4)]
+Budget discret n_base (part des pages modifiées) : {4: 0.25, 6: 0.156}
 Empreinte des réglages : fc456e970cee9f89

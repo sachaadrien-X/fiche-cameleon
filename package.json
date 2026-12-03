@@ -9,13 +9,18 @@
     "build": "tsc -p . && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "golden": "python3 -I prototype/export_golden.py"
+    "golden": "python3 -I prototype/export_golden.py",
+    "ia:dossiers": "IA_EXPORT=1 vitest run src/ia/dossiers.test.ts",
+    "ia:generer": "node scripts/ia-generer.ts",
+    "ia:fiche": "node scripts/fiche.ts",
+    "ia:contenu": "node scripts/ia-contenu.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",

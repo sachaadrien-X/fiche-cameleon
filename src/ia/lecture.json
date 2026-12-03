@@ -1,0 +1,246 @@
+{
+  "velo-grvl-af|debutant": {
+    "modele": "gemini-3.5-flash-lite",
+    "empreinte": "857f6f0b",
+    "sections": [
+      {
+        "id": "b0",
+        "titre": "Les vitesses",
+        "texte": "Le système propose 12 vitesses avec un mono plateau (le plateau est la roue dentée du pédalier) et une cassette (les pignons sont à l'arrière) pour changer de vitesse facilement selon la pente."
+      },
+      {
+        "id": "b1",
+        "titre": "Le freinage",
+        "texte": "Les freins à disque hydrauliques assurent un freinage efficace à l'avant comme à l'arrière pour vous aider à vous arrêter en toute sérénité."
+      },
+      {
+        "id": "b2",
+        "titre": "Le rendement",
+        "texte": "Les roues en aluminium et les pneus tubeless ready (prêt à rouler sans chambre à air pour éviter les crevaisons) offrent un bon confort de roulage."
+      },
+      {
+        "id": "b3",
+        "titre": "Le poids",
+        "texte": "Le cadre en aluminium et la fourche en carbone permettent d'obtenir un vélo léger d'un poids de 10,88 kg en taille M pour faciliter le portage."
+      },
+      {
+        "id": "b4",
+        "titre": "La charge",
+        "texte": "Le poids maximum supporté pour l'utilisateur et son chargement est fixé à 110 kg lors de vos sorties."
+      },
+      {
+        "id": "f0",
+        "titre": "La gamme gravel AF",
+        "texte": "Ce vélo a été développé pour vos sorties régulières et vos premières aventures afin d'apporter plus de confort et de polyvalence sur les chemins."
+      },
+      {
+        "id": "f1",
+        "titre": "Cadre aluminium",
+        "texte": "Ce cadre en aluminium pèse 1870 grammes en taille M. Sa forme offre une position confortable pour rouler et accepte des pneus jusqu'à 50 millimètres de largeur."
+      },
+      {
+        "id": "f2",
+        "titre": "Fourche en carbone",
+        "texte": "La fourche en carbone assure la rigidité du vélo. Ses trois inserts latéraux permettent d'installer des sacoches ou des portes bidons pour vos sorties."
+      },
+      {
+        "id": "f3",
+        "titre": "Un guidon confortable et maniable",
+        "texte": "Le cintre possède un flare (les extrémités du cintre tournées vers l'extérieur) de 16 degrés qui assure une position confortable et une bonne maniabilité. Le cintre est adapté à votre taille pour plus de facilité."
+      },
+      {
+        "id": "f4",
+        "titre": "Transmission du vélo",
+        "texte": "La transmission comporte 12 vitesses avec un mono plateau (la roue dentée du pédalier). Le boîtier de pédalier mesure 68 millimètres."
+      },
+      {
+        "id": "f5",
+        "titre": "Freinage hydraulique",
+        "texte": "Les freins hydrauliques utilisent des disques de 160 millimètres à l'avant et à l'arrière. L'actionnement de deux patins combinés à des réglages précis offre un freinage puissant."
+      },
+      {
+        "id": "f6",
+        "titre": "Roues aluminium",
+        "texte": "Les roues possèdent 28 rayons et sont tubeless ready (pneus sans chambre à air nécessitant un liquide préventif). Elles pèsent 1877 grammes."
+      },
+      {
+        "id": "f7",
+        "titre": "Des pneus polyvalents",
+        "texte": "Ces pneus sont montés avec une chambre à air (tuyau souple intérieur), mais vous pouvez passer en tubeless (pneu sans chambre à air) avec du matériel adapté pour plus de simplicité."
+      },
+      {
+        "id": "f8",
+        "titre": "Une selle confortable",
+        "texte": "Le flex (souplesse) naturel de la tige de selle filtre les vibrations et les chocs pour améliorer votre confort lors de chaque sortie à vélo."
+      },
+      {
+        "id": "f9",
+        "titre": "Ce que contient votre boîte",
+        "texte": "Votre vélo est livré avec des pédales plates, deux cales de frein, une sonnette, un éclairage, une clé et un tube de graisse pour vous équiper facilement."
+      },
+      {
+        "id": "f10",
+        "titre": "Le poids de votre vélo",
+        "texte": "La charge maximale supportée pour l'utilisateur et son chargement est de 110 kg quelle que soit la taille de votre vélo pour rouler sereinement."
+      },
+      {
+        "id": "f11",
+        "titre": "Conseils d'entretien",
+        "texte": "Nettoyez votre vélo après chaque sortie sans utiliser de jet haute pression pour préserver son état et vérifiez les freins avant de partir."
+      },
+      {
+        "id": "f12",
+        "titre": "Protection du cadre",
+        "texte": "Des stickers transparents résistent à l'eau, aux déchirures et aux UV pour protéger votre cadre lorsque vous installez des accessoires."
+      }
+    ]
+  },
+  "velo-grvl-af|expert": {
+    "modele": "gemini-3.5-flash-lite",
+    "empreinte": "857f6f0b",
+    "sections": [
+      {
+        "id": "b0",
+        "titre": "Transmission SRAM APEX",
+        "texte": "Transmission SRAM APEX 12 vitesses · Mono plateau 40T · Cassette 11/44"
+      },
+      {
+        "id": "b1",
+        "titre": "Freinage SRAM APEX",
+        "texte": "Freins à disque hydrauliques SRAM APEX D1 · 160mm à l'avant et à l'arrière"
+      },
+      {
+        "id": "b2",
+        "titre": "Roues et Pneus Hutchinson",
+        "texte": "Roues aluminium · Pneus Hutchinson Touareg 700x45C · tubeless ready"
+      },
+      {
+        "id": "b3",
+        "titre": "Cadre et Poids",
+        "texte": "Cadre aluminium · Fourche carbone · Poids du vélo complet à 10,88 kg en taille M"
+      },
+      {
+        "id": "b4",
+        "titre": "Capacité de Charge",
+        "texte": "Poids maximum utilisateur + chargement 110kg"
+      },
+      {
+        "id": "f0",
+        "titre": "Gamme Gravel AF",
+        "texte": "Géométrie améliorée pour plus de confort et polyvalence · Pneus jusqu'à 50 de large en 700"
+      },
+      {
+        "id": "f1",
+        "titre": "Cadre aluminium 6061",
+        "texte": "Aluminium 6061 double épaisseur · Poids : 1870gr en taille M · Section de pneus maximale : 50mm"
+      },
+      {
+        "id": "f2",
+        "titre": "Fourche carbone et pivot aluminium",
+        "texte": "Carbone et aluminium · Compatibilité garde boue et porte bagage · Section de pneus maximale : 50mm · Inserts latéraux pour sacoches ou portes bidons"
+      },
+      {
+        "id": "f3",
+        "titre": "Cintre et potence aluminium 6061 T6",
+        "texte": "Aluminium 6061 T6 · Diamètre 31.8mm · Flare 16º · Reach 70mm · Drop 130mm · Potence 7º/-7º · Largeurs cintre : 400 à 460 mm · Longueurs potence : 60 à 100 mm"
+      },
+      {
+        "id": "f4",
+        "titre": "Transmission SRAM Apex 1x12 vitesses",
+        "texte": "SRAM Apex 1x12 · Cassette 11/44T · Boîtier BSA 68mm · Pédalier SRAM Apex 1 D1 DUB WIDE 40T · Manivelles : 165 à 175 mm · Chaîne 114 links"
+      },
+      {
+        "id": "f5",
+        "titre": "Freinage hydraulique SRAM Apex",
+        "texte": "Freins hydrauliques SRAM Apex D1 Flatmount · Disques SRAM paceline 160mm centerlock · Leviers SRAM Apex D1 · Pads Sram Steel-backed organic"
+      },
+      {
+        "id": "f6",
+        "titre": "Roues aluminium offroad",
+        "texte": "Aluminium 6069 · 28 rayons · Tubeless ready · Jante 19mm · Largeur interne 27mm · Largeur externe 31,4mm · Axes 12x100mm et 12x142mm · Pneus 35 à 50 mm · Poids 1877g"
+      },
+      {
+        "id": "f7",
+        "titre": "Pneus Hutchinson Touareg",
+        "texte": "Matériaux : pneu · Standards : tubeless possible avec valves ref 8551979 et liquide ref 8363393 · Cotes : 45x700mm · Pression : mini 2,5 bar / 38 psi · maxi 3.5 bar / 51 psi · Poids : 590g par pneu."
+      },
+      {
+        "id": "f8",
+        "titre": "Position et assise",
+        "texte": "Selle DECATHLON CONFORT 30º · Largeur : 155 mm · Longueur : 250 mm · Chariot acier · Tige de selle B'TWIN Aluminium 6061 T6 · Diamètre : 27,2 mm · Hauteur XS/S : 300 mm · Hauteur M/L/XL : 350 mm"
+      },
+      {
+        "id": "f9",
+        "titre": "Contenu du kit de livraison",
+        "texte": "Éléments inclus avec le GRVL AF : pédales plates, 2 cales de frein, 1 sonnette, 1 éclairage avant et arrière, 1 clé dynamométrique, 1 tube de graisse pour tige de selle"
+      },
+      {
+        "id": "f10",
+        "titre": "Poids et Charge SRAM Apex",
+        "texte": "Standards : transmission SRAM Apex · Cotes poids : XS 10,50 Kg, S 10,70 Kg, M 10,88 Kg, L 10,95 Kg, XL 10,98 Kg · Charge maximale utilisateur et chargement : 110kg."
+      },
+      {
+        "id": "f11",
+        "titre": "Conseils d'Entretien",
+        "texte": "Consignes : interdiction de jet haute pression, nettoyage après chaque sortie ou terrain boueux/poussiéreux, vérification de la pression des pneus et des freins avant chaque sortie."
+      },
+      {
+        "id": "f12",
+        "titre": "Protection du Cadre",
+        "texte": "Standards : stickers de protection transparents ref 8486947 pour sacoches et accessoires · Propriétés : résistants aux différences de températures, à l'eau, aux déchirures et aux UV."
+      }
+    ]
+  },
+  "chaussettes-rs100|debutant": {
+    "modele": "gemini-3.5-flash-lite",
+    "empreinte": "649c6a8f",
+    "sections": [
+      {
+        "id": "b0",
+        "titre": "Résistance accrue",
+        "texte": "Le talon et la pointe sont renforcés pour offrir plus de résistance à l'usage."
+      },
+      {
+        "id": "b1",
+        "titre": "Moins d'irritations",
+        "texte": "Les renforts bouclettes sur les zones de frottement et le confort du coton limitent les risques d'irritation."
+      },
+      {
+        "id": "b2",
+        "titre": "Bon maintien",
+        "texte": "La chaussette est formée pour épouser le pied et sa bonne élasticité aide à la maintenir."
+      },
+      {
+        "id": "f0",
+        "titre": "Le confort de la bouclette",
+        "texte": "La bouclette apporte plus d'épaisseur avec plus de matière pour plus de confort et de résistance sous le talon, les orteils et la plante des pieds."
+      }
+    ]
+  },
+  "chaussettes-rs100|expert": {
+    "modele": "gemini-3.6-flash",
+    "empreinte": "649c6a8f",
+    "sections": [
+      {
+        "id": "b0",
+        "titre": "Résistance aux frottements",
+        "texte": "Renforts : talon et pointe · Propriétés : résistance accrue aux frottements"
+      },
+      {
+        "id": "b1",
+        "titre": "Limitation des irritations",
+        "texte": "Matériaux : coton · Structure : renforts bouclettes · Zones : zones de frottement · Propriétés : confort"
+      },
+      {
+        "id": "b2",
+        "titre": "Ergonomie et maintien",
+        "texte": "Matériaux : élasthanne · Propriétés : bonne élasticité · Ergonomie : chaussette formée pour le pied"
+      },
+      {
+        "id": "f0",
+        "titre": "Spécifications de la bouclette",
+        "texte": "Structure : tissu plus épais en bouclette · Localisation : sous le talon, sous les orteils, plante des pieds · Propriétés : résistance, confort · Produit : chaussette de sport Artengo"
+      }
+    ]
+  }
+}

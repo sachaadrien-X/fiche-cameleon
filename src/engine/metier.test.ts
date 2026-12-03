@@ -62,7 +62,9 @@ describe("sensations fidèles à la source", () => {
 describe("trace", () => {
   it("chaque bloc dit pourquoi il est retenu ou écarté", () => {
     const tr = Object.fromEntries(composer(reels[1][1]).trace.map((t) => [t.bloc, t.raison]));
-    expect(tr.AvisParThemes).toMatch(/^hors budget/);
+    expect(tr.AvisParThemes).toBe("retenu"); // v4.2 : la taille ne prend plus de place de contenu
+    expect(tr.TestsQualite).toMatch(/^hors budget/);
+    expect(tr.CalculateurTailleCycliste).toBe("retenu");
     expect(tr.GuideTaille).toMatch(/^donnée absente/);
     expect(tr.AccessoiresCites).toBe("retenu");
   });

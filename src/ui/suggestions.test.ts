@@ -48,8 +48,8 @@ describe("questions suggérées", () => {
   it("chaussettes : prix à la paire calculé depuis le lot", () => {
     const p = PRODUITS.find((x) => x.id === "chaussettes-rs100")!;
     const q = questions(p, composer(p.faits).page, null, "neutre", null).find((x) => x.id === "lot")!;
-    expect(q.reponse).toMatch(/^3 paires, soit 1,00/); // 1er coloris : 3 € le lot
-    const q2 = questions(p, composer(p.faits).page, null, "neutre", null, "8488911").find((x) => x.id === "lot")!;
-    expect(q2.reponse).toMatch(/^3 paires, soit 1,26/); // coloris à 3,79 €
+    expect(q.reponse).toMatch(/^3 paires, soit 1,26/); // sans choix : 1er coloris achetable (blanc, 3,79 €), pas le noir épuisé
+    const q2 = questions(p, composer(p.faits).page, null, "neutre", null, "962376").find((x) => x.id === "lot")!;
+    expect(q2.reponse).toMatch(/^3 paires, soit 1,00/); // coloris noir choisi : 3 € le lot
   });
 });

@@ -7,7 +7,7 @@ import { nombre, skuAchetable, v } from "../engine/adapter";
 import type { Niveau } from "../engine/config";
 import type { Produit } from "../data/produits";
 import { lignes, type Signal } from "../blocks/contexte";
-import { CONSEIL_CONTEXTE, DEFINITIONS, fonctionnalite, garantieTexte, phrase, specsParTaille } from "../blocks/savoir";
+import { CONSEIL_CONTEXTE, DEFINITIONS, GROUPES_TERRAIN, fonctionnalite, garantieTexte, phrase, specsParTaille } from "../blocks/savoir";
 
 export type Question = {
   id: string;
@@ -30,7 +30,9 @@ export type Question = {
 const nb = (x: number) => x.toLocaleString("fr-FR");
 const eur = (n: number) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 
-export function questions(p: Produit, page: string[], contexte: string | null, niveau: Niveau, taille: string | null, modele?: string): Question[] {
+/** `exclure` : réponses déjà remontées ailleurs (bloc « D'après votre visite ») ; `tout` : sans la limite de 6. */
+export function questions(p: Produit, page: string[], contexte: string | null, niveau: Niveau, taille: string | null, modele?: string,
+  options: { exclure?: string[]; tout?: boolean } = {}): Question[] {
   const F = p.faits;
   const raw = p.raw;
   const neutres: Question[] = [];
@@ -47,7 +49,7 @@ export function questions(p: Produit, page: string[], contexte: string | null, n
   const pr = v(F, "pression");
   if (pr && pr[0] !== null && pr[1] !== null) {
     neutres.push({
-      id: "pression", question: contexte && CONSEIL_CONTEXTE[contexte] ? `Quelle pression pour rouler ${contexte === "sous bois" ? "en sous-bois" : contexte === "boue" ? "dans la boue" : contexte === "gravel" || contexte === "cyclotourisme" ? `en ${contexte}` : `sur ${contexte}`} ?` : "Quelle pression de pneus ?",
+      id: "pression", question: contexte && CONSEIL_CONTEXTE[contexte] ? `Quelle pression pour rouler ${GROUPES_TERRAIN.find((g) => g.id === contexte)?.dans ?? contexte} ?` : "Quelle pression de pneus ?",
       reponse: `Entre ${nb(pr[0])} et ${nb(pr[1])} ${pr[2]}, d'après le fabricant.`,
       conseil: contexte ? CONSEIL_CONTEXTE[contexte] : undefined, signal: null, source: F.pression.chemin,
     });
@@ -69,7 +71,9 @@ export function questions(p: Produit, page: string[], contexte: string | null, n
   }
   // Lot et prix lus sur le coloris affiché (les prix varient d'un coloris à l'autre).
   type Sku = { size?: unknown; price?: unknown; itemQuantity?: unknown };
-  const mod = (raw.models ?? []).find((m: { modelId: unknown }) => String(m.modelId) === modele) ?? raw.models?.[0];
+  // Sans coloris choisi : le premier achetable, comme la page à l'ouverture (jamais un coloris épuisé).
+  const mod = (raw.models ?? []).find((m: { modelId: unknown }) => String(m.modelId) === modele)
+    ?? (raw.models ?? []).find((m: { skus: Sku[] }) => m.skus?.some(skuAchetable)) ?? raw.models?.[0];
   const sku: Sku | undefined = mod?.skus?.find((s: Sku) => String(s.size) === taille) ?? mod?.skus?.find(skuAchetable) ?? mod?.skus?.[0];
   const lot = nombre(sku?.itemQuantity);
   const prix = nombre(sku?.price);
@@ -117,5 +121,6 @@ export function questions(p: Produit, page: string[], contexte: string | null, n
   const suite = niveau === "expert" ? [...techniques, ...rest, ...pedagogiques]
     : niveau === "debutant" ? [...pedagogiques, ...rest, ...techniques]
       : [...pedagogiques.slice(0, 1), ...techniques.slice(0, 1), ...rest, ...pedagogiques.slice(1), ...techniques.slice(1)];
-  return [...d, ...suite].slice(0, 6);
+  const liste = [...d, ...suite].filter((q) => !options.exclure?.includes(q.id));
+  return options.tout ? liste : liste.slice(0, 6);
 }

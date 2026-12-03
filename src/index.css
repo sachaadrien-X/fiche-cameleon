@@ -288,17 +288,17 @@ body.police-lisible {
   font-weight: 600;
   position: relative;
 }
-.taille:hover:not(:disabled) {
+.taille:hover:not([aria-disabled="true"]) {
   border-color: #000000;
 }
 .taille[aria-pressed="true"] {
   border: 2px solid #000000;
 }
-.taille:disabled {
-  color: #8996a2;
+.taille[aria-disabled="true"] {
+  color: #6b7884;
   text-decoration: line-through;
   background: #f5f4f5;
-  cursor: not-allowed;
+  cursor: help;
 }
 .pastille-conseil {
   position: absolute;
@@ -321,6 +321,33 @@ body.police-lisible {
   padding-left: 0.75rem;
   color: var(--texte-2);
   font-size: 0.875rem;
+}
+/* Bloc ajouté d'après la lecture : un liseré menthe qui s'estompe, puis rien. */
+.ajout {
+  position: relative;
+  animation: apparition 0.45s ease-out;
+}
+.ajout::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 3px;
+  border-radius: 3px;
+  background: #7affa6;
+  animation: liseré 4s ease-in forwards;
+}
+@keyframes liseré {
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.toast {
+  animation: apparition 0.3s ease-out;
 }
 .apparition {
   animation: apparition 0.35s ease-out;

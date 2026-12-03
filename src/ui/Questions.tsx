@@ -2,20 +2,23 @@
 import { useId, useMemo, useState } from "react";
 import { useFiche } from "../blocks/contexte";
 import { Etiquette } from "../blocks/commun";
-import { questions } from "./suggestions";
+import { questions, type Question } from "./suggestions";
+import { Expert } from "./Expert";
+import { casseLisible } from "../ia/verification";
 
 export function Questions() {
-  const { produit, composition, contexte, niveau, selection, signaler } = useFiche();
-  const liste = useMemo(() => questions(produit, composition.page, contexte, niveau, selection.taille, selection.modele),
-    [produit, composition.page, contexte, niveau, selection.taille, selection.modele]);
+  const { produit, composition, contexte, niveau, selection, signaler, detection } = useFiche();
+  // Les réponses déjà remontées par « D'après votre visite » ne sont pas proposées deux fois.
+  const exclure = useMemo(() => detection?.interets.map((i) => i.question) ?? [], [detection]);
+  const liste = useMemo(() => questions(produit, composition.page, contexte, niveau, selection.taille, selection.modele, { exclure }),
+    [produit, composition.page, contexte, niveau, selection.taille, selection.modele, exclure]);
   const [ouverte, setOuverte] = useState<string | null>(null);
   const id = useId();
   const q = liste.find((x) => x.id === ouverte) ?? null;
-  if (!liste.length) return null;
 
   function choisir(qid: string) {
     const x = liste.find((y) => y.id === qid)!;
-    if (ouverte !== qid && x.signal) signaler(x.signal);
+    if (ouverte !== qid && x.signal) signaler(x.signal, "Questions");
     setOuverte(ouverte === qid ? null : qid);
   }
 
@@ -35,15 +38,7 @@ export function Questions() {
         {q && (
           <div key={q.id} className="reponse apparition">
             <p className="font-semibold">{q.question}</p>
-            <p className="mt-1">{q.reponse}</p>
-            {q.citation && <p className="citation mt-2">« {q.citation} »</p>}
-            {q.liste && <ul className="mt-2 space-y-0.5 text-sm">{q.liste.map((l) => <li key={l}>{l}</li>)}</ul>}
-            {q.tableau && (
-              <table className="mt-2 w-full max-w-md text-left text-sm tabular-nums">
-                <tbody>{q.tableau.map(([a, b]) => <tr key={a} style={{ borderTop: "1px solid var(--bord)" }}><th scope="row" className="py-1 pr-4 font-normal discret">{a}</th><td className="font-semibold">{b}</td></tr>)}</tbody>
-              </table>
-            )}
-            {q.conseil && <p className="mt-2 text-sm">{q.conseil} <Etiquette>Conseil général</Etiquette></p>}
+            <CorpsReponse q={q} />
             {q.action === "taille" && (
               <button type="button" className="btn-secondaire mt-3 text-sm" onClick={() => {
                 const el = document.querySelector<HTMLInputElement>("[data-saisie-taille]");
@@ -51,10 +46,28 @@ export function Questions() {
                 el?.focus({ preventScroll: true });
               }}>Calculer ma taille</button>
             )}
-            <p className="mt-3 text-xs discret">D'après la fiche produit · <code className="font-mono">{q.source}</code></p>
+            <p className="mt-3 text-xs discret">{q.source.startsWith("glossaire") ? "Définition de l'équipe, terme repéré dans la fiche" : "D'après la fiche produit"}</p>
           </div>
         )}
       </div>
+      <Expert />
     </section>
+  );
+}
+
+/** Réponse lue dans la fiche : texte, citation mot pour mot, liste ou tableau, conseil général étiqueté. */
+export function CorpsReponse({ q }: { q: Question }) {
+  return (
+    <>
+    <p className="mt-1">{q.reponse}</p>
+    {q.citation && <p className="citation mt-2">« {casseLisible(q.citation)} »</p>}
+    {q.liste && <ul className="mt-2 space-y-0.5 text-sm">{q.liste.map((l) => <li key={l}>{l}</li>)}</ul>}
+    {q.tableau && (
+      <table className="mt-2 w-full max-w-md text-left text-sm tabular-nums">
+        <tbody>{q.tableau.map(([a, b]) => <tr key={a} style={{ borderTop: "1px solid var(--bord)" }}><th scope="row" className="py-1 pr-4 font-normal discret">{a}</th><td className="font-semibold">{b}</td></tr>)}</tbody>
+      </table>
+    )}
+    {q.conseil && <p className="mt-2 text-sm">{q.conseil} <Etiquette>Conseil général</Etiquette></p>}
+    </>
   );
 }

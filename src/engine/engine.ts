@@ -187,7 +187,11 @@ export function composer(F: Faits, niveau: Niveau = "neutre", mode: Mode = "stan
       prendre(choix, nNiv, horsNiv);
       for (const c of [...peda, ...tech]) if (T(c.nom).raison === "") T(c.nom).raison = horsNiv;
     }
-    const base = cand.filter((c) => c.type === "decision" || c.type === "neutre");
+    // v4.2 : la décision de taille est rendue dans le panneau d'achat ; elle ne consomme pas de place de contenu.
+    const taille = cand.filter((c) => c.groupe === "taille");
+    for (const c of taille) if (c.s < P.tau) T(c.nom).raison = "sous le seuil τ";
+    prendre(taille.filter((c) => c.s >= P.tau), 1, "doublon : même groupe qu'un bloc déjà retenu");
+    const base = cand.filter((c) => (c.type === "decision" || c.type === "neutre") && c.groupe !== "taille");
     for (const c of base) if (c.s < P.tau) T(c.nom).raison = "sous le seuil τ";
     const nb = pyRound(P.n_base);
     prendre(base.filter((c) => c.s >= P.tau), nb, `hors budget de base (${nb} places)`);

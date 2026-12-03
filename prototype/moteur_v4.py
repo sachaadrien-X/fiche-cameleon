@@ -412,13 +412,20 @@ def composer(F, niveau="neutre", mode="standard", P=PARAMS, mult=None):
             for c in peda + tech:
                 if trace[c[0]]["raison"] is None:
                     trace[c[0]]["raison"] = hors_niv
-        # 2) budget de base
-        base = [c for c in cand if c[1] in ("decision", "neutre")]
+        # 2) décision de taille (v4.2) : rendue dans le panneau d'achat, elle ne consomme pas de place de contenu.
+        #    Un bloc du groupe « taille » au-dessus de τ est toujours retenu (un seul, par groupe).
+        taille = [c for c in cand if c[4] == "taille"]
+        for c in taille:
+            if c[2] < P["tau"]:
+                trace[c[0]]["raison"] = "sous le seuil τ"
+        prendre([c for c in taille if c[2] >= P["tau"]], 1, "doublon : même groupe qu'un bloc déjà retenu")
+        # 3) budget de base (contenu de la fiche)
+        base = [c for c in cand if c[1] in ("decision", "neutre") and c[4] != "taille"]
         for c in base:
             if c[2] < P["tau"]:
                 trace[c[0]]["raison"] = "sous le seuil τ"
         prendre([c for c in base if c[2] >= P["tau"]], round(P["n_base"]), f"hors budget de base ({round(P['n_base'])} places)")
-        # 3) blocs marginaux : à moins de `marge` de la frontière (τ ou dernier retenu / premier écarté)
+        # 4) blocs marginaux : à moins de `marge` de la frontière (τ ou dernier retenu / premier écarté)
         dans = sorted([c for c in retenus if c[1] in ("decision", "neutre")], key=cle)
         hors = sorted([c for c in base if not trace[c[0]]["retenu"] and trace[c[0]]["raison"].startswith("hors budget")], key=cle)
         serre = bool(dans and hors) and dans[-1][2] - hors[0][2] < P["marge_marginal"]
@@ -519,6 +526,7 @@ PEDA = {b["nom"] for b in REGISTRE if b["type"] == "pedagogie"}
 BASE = {b["nom"] for b in REGISTRE if b["type"] in ("decision", "neutre")}
 # Constantes de SPÉCIFICATION, lues dans le CDC et non dans PARAMS : l'oracle ne doit pas partager les erreurs du moteur.
 SPEC = {"tau": 0.4, "n_base": 5, "t1": 0.4, "t2": 0.7, "epure": 3}
+TAILLE = {"CalculateurTailleCycliste", "GuideTaille"}  # CDC §5.5 v4.2 : rendus dans le panneau d'achat
 
 
 def invariants(F):
@@ -585,11 +593,15 @@ def oracle(F):
                 err.append(f"eligibilite:{t['bloc']}")
             if t["eligible"] and t["bloc"] in planchers and t["score"] < planchers[t["bloc"]] - 1e-9:
                 err.append(f"plancher:{t['bloc']}")
-        base_ret = [t for t in tr if t["retenu"] and t["bloc"] in BASE]
-        if any(t["score"] < SPEC["tau"] for t in base_ret):
+        # v4.2 : la décision de taille (panneau d'achat) est hors budget de base, retenue dès qu'elle passe τ.
+        for t in tr:
+            if t["bloc"] in TAILLE and t["eligible"] and t["score"] >= SPEC["tau"] and not t["retenu"]:
+                err.append(f"taille_hors_budget:{t['bloc']}")
+        base_ret = [t for t in tr if t["retenu"] and t["bloc"] in BASE and t["bloc"] not in TAILLE]
+        if any(t["score"] < SPEC["tau"] for t in tr if t["retenu"] and t["bloc"] in BASE):
             err.append("sous_tau_retenu")
         groupes_niv = {t["groupe"] for t in tr if t["retenu"] and t["bloc"] not in BASE}
-        possibles = [t for t in tr if t["eligible"] and t["bloc"] in BASE and t["score"] >= SPEC["tau"]]
+        possibles = [t for t in tr if t["eligible"] and t["bloc"] in BASE and t["bloc"] not in TAILLE and t["score"] >= SPEC["tau"]]
         n_groupes = len({t["groupe"] for t in possibles} - groupes_niv)
         if len(base_ret) != min(SPEC["n_base"], n_groupes):
             err.append("budget_base")
@@ -801,7 +813,7 @@ def test_trace():
             if t["retenu"] != (t["bloc"] in pg):
                 err.append(f"retenu≠page:{t['bloc']}")
     tr = {t["bloc"]: t for t in composer(Fv)[2]}
-    attendu = {"AvisParThemes": "hors budget", "GuideTaille": "donnée absente", "ImpactCO2": "donnée absente", "AccessoiresCites": "retenu"}
+    attendu = {"AvisParThemes": "retenu", "TestsQualite": "hors budget", "CalculateurTailleCycliste": "retenu", "GuideTaille": "donnée absente", "ImpactCO2": "donnée absente", "AccessoiresCites": "retenu"}
     err += [f"raison {b}: {tr[b]['raison']}" for b, r in attendu.items() if not tr[b]["raison"].startswith(r)]
     return err
 

@@ -1,0 +1,431 @@
+{
+  "velo-grvl-af": {
+    "modele": "gemini-3.5-flash-lite",
+    "empreinte": "745f3537",
+    "analyses": [
+      {
+        "id": "v1",
+        "themes": [
+          "taille",
+          "polyvalence"
+        ],
+        "profil": "debutant",
+        "usages": [
+          "chemin",
+          "trajets"
+        ],
+        "points_forts": [
+          "position me convient sans réglage particulier"
+        ],
+        "points_faibles": [],
+        "taille": "le M",
+        "utilite": 3
+      },
+      {
+        "id": "v2",
+        "themes": [
+          "freinage",
+          "pneus"
+        ],
+        "profil": "inconnu",
+        "usages": [
+          "chemin"
+        ],
+        "points_forts": [
+          "Freinage rassurant dans les descentes de chemin"
+        ],
+        "points_faibles": [
+          "les pneus d'origine glissent un peu sur la boue grasse"
+        ],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "v3",
+        "themes": [
+          "confort",
+          "transmission"
+        ],
+        "profil": "inconnu",
+        "usages": [
+          "route"
+        ],
+        "points_forts": [
+          "je n'ai pas mal au dos après 60 km"
+        ],
+        "points_faibles": [],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "v4",
+        "themes": [
+          "transmission",
+          "polyvalence"
+        ],
+        "profil": "inconnu",
+        "usages": [
+          "route"
+        ],
+        "points_forts": [
+          "passe partout en gravel"
+        ],
+        "points_faibles": [
+          "les écarts entre pignons se sentent"
+        ],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "v5",
+        "themes": [
+          "poids",
+          "polyvalence"
+        ],
+        "profil": "confirme",
+        "usages": [
+          "route",
+          "chemin"
+        ],
+        "points_forts": [
+          "il reste stable chargé"
+        ],
+        "points_faibles": [
+          "Plus lourd que mon vélo de route"
+        ],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "v6",
+        "themes": [
+          "montage",
+          "pneus"
+        ],
+        "profil": "inconnu",
+        "usages": [],
+        "points_forts": [
+          "déjà monté, il n'y avait plus qu'à régler la selle"
+        ],
+        "points_faibles": [],
+        "taille": "",
+        "utilite": 2
+      },
+      {
+        "id": "v7",
+        "themes": [
+          "pneus"
+        ],
+        "profil": "inconnu",
+        "usages": [
+          "chemin",
+          "route",
+          "trajets"
+        ],
+        "points_forts": [],
+        "points_faibles": [
+          "les pneus d'origine sont trop typés chemin",
+          "bruyants et lents sur l'asphalte"
+        ],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "v8",
+        "themes": [
+          "freinage",
+          "transmission",
+          "durabilite"
+        ],
+        "profil": "confirme",
+        "usages": [
+          "chemin"
+        ],
+        "points_forts": [
+          "Freins hydrauliques puissants et progressifs",
+          "transmission précise même sous charge"
+        ],
+        "points_faibles": [
+          "surveiller l'usure des plaquettes"
+        ],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "v9",
+        "themes": [
+          "taille"
+        ],
+        "profil": "inconnu",
+        "usages": [],
+        "points_forts": [],
+        "points_faibles": [
+          "je suis un peu allongé sur le vélo"
+        ],
+        "taille": "la plus grande",
+        "utilite": 2
+      },
+      {
+        "id": "v10",
+        "themes": [],
+        "profil": "inconnu",
+        "usages": [],
+        "points_forts": [],
+        "points_faibles": [],
+        "taille": "",
+        "utilite": 0
+      }
+    ],
+    "syntheses": [
+      {
+        "theme": "pneus",
+        "phrase": "Les pneus d'origine conviennent mal sur certains terrains comme la boue ou l'asphalte selon les retours.",
+        "avis": [
+          "v2",
+          "v7"
+        ]
+      },
+      {
+        "theme": "taille",
+        "phrase": "Le choix de la taille est important pour obtenir une bonne position sur le vélo.",
+        "avis": [
+          "v1",
+          "v9"
+        ]
+      },
+      {
+        "theme": "transmission",
+        "phrase": "La transmission est précise mais les choix de plateaux et de pignons marquent des différences selon le terrain.",
+        "avis": [
+          "v4",
+          "v8"
+        ]
+      }
+    ]
+  },
+  "chaussettes-rs100": {
+    "modele": "gemini-3.5-flash-lite",
+    "empreinte": "e3e9d64d",
+    "analyses": [
+      {
+        "id": "c1",
+        "themes": [
+          "confort"
+        ],
+        "profil": "debutant",
+        "usages": [
+          "tennis",
+          "autre"
+        ],
+        "points_forts": [
+          "confortables dès la première séance",
+          "pas d'ampoule après deux heures sur terre battue"
+        ],
+        "points_faibles": [],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "c2",
+        "themes": [
+          "durabilite",
+          "lavage"
+        ],
+        "profil": "inconnu",
+        "usages": [],
+        "points_forts": [
+          "le talon tient toujours",
+          "la couleur n'a pas bougé"
+        ],
+        "points_faibles": [],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "c3",
+        "themes": [
+          "taille"
+        ],
+        "profil": "inconnu",
+        "usages": [],
+        "points_forts": [
+          "bonne taille"
+        ],
+        "points_faibles": [],
+        "taille": "le 39/42",
+        "utilite": 3
+      },
+      {
+        "id": "c4",
+        "themes": [
+          "prix",
+          "maintien"
+        ],
+        "profil": "confirme",
+        "usages": [],
+        "points_forts": [
+          "pour ce prix c'est correct"
+        ],
+        "points_faibles": [
+          "le maintien de la voûte plantaire est léger"
+        ],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "c5",
+        "themes": [
+          "prix"
+        ],
+        "profil": "inconnu",
+        "usages": [],
+        "points_forts": [
+          "Le lot de 3 paires à ce prix, c'est pratique"
+        ],
+        "points_faibles": [],
+        "taille": "",
+        "utilite": 2
+      },
+      {
+        "id": "c6",
+        "themes": [
+          "confort",
+          "lavage"
+        ],
+        "profil": "inconnu",
+        "usages": [
+          "padel"
+        ],
+        "points_forts": [
+          "le coton reste agréable"
+        ],
+        "points_faibles": [
+          "elles mettent du temps à sécher"
+        ],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "c7",
+        "themes": [
+          "durabilite"
+        ],
+        "profil": "confirme",
+        "usages": [
+          "autre"
+        ],
+        "points_forts": [
+          "Correct pour débuter"
+        ],
+        "points_faibles": [
+          "la pointe s'est trouée au bout de quatre mois"
+        ],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "c8",
+        "themes": [
+          "maintien"
+        ],
+        "profil": "inconnu",
+        "usages": [],
+        "points_forts": [
+          "Elles restent en place pendant tout le match",
+          "pas besoin de les remonter"
+        ],
+        "points_faibles": [],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "c9",
+        "themes": [
+          "lavage"
+        ],
+        "profil": "inconnu",
+        "usages": [],
+        "points_forts": [
+          "Lavées à 30 degrés, aucun problème"
+        ],
+        "points_faibles": [
+          "elles rétrécissent un peu si on les lave trop chaud"
+        ],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "c10",
+        "themes": [],
+        "profil": "inconnu",
+        "usages": [],
+        "points_forts": [],
+        "points_faibles": [],
+        "taille": "",
+        "utilite": 0
+      },
+      {
+        "id": "c11",
+        "themes": [
+          "confort"
+        ],
+        "profil": "confirme",
+        "usages": [
+          "badminton"
+        ],
+        "points_forts": [
+          "la bouclette sous le talon amortit bien les réceptions"
+        ],
+        "points_faibles": [],
+        "taille": "",
+        "utilite": 3
+      },
+      {
+        "id": "c12",
+        "themes": [
+          "durabilite",
+          "lavage"
+        ],
+        "profil": "inconnu",
+        "usages": [
+          "tennis",
+          "autre"
+        ],
+        "points_forts": [
+          "elles tiennent bien malgré les lavages fréquents"
+        ],
+        "points_faibles": [],
+        "taille": "",
+        "utilite": 3
+      }
+    ],
+    "syntheses": [
+      {
+        "theme": "lavage",
+        "phrase": "Un lavage adapté et à bonne température préserve la tenue et la couleur des articles au fil du temps.",
+        "avis": [
+          "c2",
+          "c9",
+          "c12"
+        ]
+      },
+      {
+        "theme": "prix",
+        "phrase": "Le tarif proposé est jugé correct et pratique pour équiper plusieurs personnes.",
+        "avis": [
+          "c4",
+          "c5"
+        ]
+      },
+      {
+        "theme": "durabilite",
+        "phrase": "La résistance des produits montre des limites face à un usage intensif et répété.",
+        "avis": [
+          "c2",
+          "c7",
+          "c12"
+        ]
+      }
+    ]
+  }
+}

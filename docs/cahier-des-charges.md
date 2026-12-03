@@ -243,6 +243,8 @@ JSON Decathlon ──(1) Adaptateur──► Faits tracés {valeur, chemin, mét
 3. Ordre final par importance. En cas d'égalité, ordre du registre.
 4. **Mode épuré** : les 3 meilleurs selon `importance × lisibilité` (technique exclu ; decision et neutre 1 ; pedagogie 1,2).
 
+**Règle de présentation (après le moteur, sans effet sur la sélection).** La page affiche les blocs de référence technique (`Composants`, `SpecsParTaille`, `CaracteristiquesBrutes`) après les autres, donc après les avis. L'ordre du moteur est conservé à l'intérieur de chaque groupe. Le bloc `Composants` regroupe les fonctionnalités en familles d'après leur titre : cadre, fourche et poste de pilotage ; transmission ; freinage ; roues et pneus ; autres. Le texte n'est pas réécrit. Les tests golden portent sur la sélection, qui ne change pas.
+
 **Pages produites** (sortie réelle de `moteur_v4.py`) :
 | Produit | Débutant | Neutre (page d'arrivée) | Expert | Épuré |
 |---|---|---|---|---|
@@ -250,7 +252,7 @@ JSON Decathlon ──(1) Adaptateur──► Faits tracés {valeur, chemin, mét
 | Vélo | Taille, Terrain, **Sensations**, Réglages, Cycle de vie, **Accessoires**, **Glossaire** | Taille, Terrain, Réglages, Cycle de vie, **Sensations**, **Accessoires**, **Composants** | Taille, Terrain, Réglages, Cycle de vie, **Composants**, **Accessoires**, **Specs par taille** | Sensations, Taille, Terrain |
 | Montre GPS (calibration) | Avis, **Bénéfices expliqués**, Contexte, Tests | Avis, Composants, Contexte, Tests, Bénéfices expliqués | Avis, **Composants**, Contexte, Tests | Avis, Contexte, Tests |
 
-**Avis du vélo** : `AvisParThemes` (0,757) est **6ᵉ** des blocs de base, donc hors budget. Le trancher reste un **contrat à écrire avant 21 h**, jamais un réglage de poids (§13).
+**Avis du vélo (tranché en v4.2)** : en v4.1, `AvisParThemes` (0,757) était **6ᵉ** des blocs de base, donc hors budget. Les deux juges de la revue de l'interface (consommateur et Decathlon) l'ont relevé comme le premier manque de confiance à 1 150 €. La règle retenue n'est **pas** un réglage de poids : la **décision de taille** (`CalculateurTailleCycliste` / `GuideTaille`, groupe « taille ») est rendue dans le panneau d'achat ; elle est donc **hors budget de base** et retenue dès qu'elle passe τ. Les 5 places de base reviennent au contenu de la fiche, et les avis du vélo y entrent. Effets mesurés : contrats, invariants, oracle et 8/8 mutants inchangés ; diagnostic de réglage 41,6 % → 39,2 % ; `n_base = 4` modifie 25 % des pages au lieu de 34 %.
 
 ### 5.6 Calculateur de taille cycliste
 - Intervalles semi-ouverts du JSON : XS [154,165[ · S [165,173[ · M [173,180[ · L [180,188[ · XL [188,200].
@@ -302,7 +304,7 @@ Un bloc est **marginal** s'il est à moins de 0,05 de τ, ou s'il est le dernier
      - Sinon, c'est une **dérive de classement**, comptée comme instabilité.
      - **Critère : dérive ≤ 10 % des vues pour chaque type de variation.**
      - Résultat : dérive **≤ 1,8 %** partout. Pages modifiées : 0 à 0,6 % pour le prix, 1,8 % pour les avis, 6 % pour une fonctionnalité, 13 % pour un contexte. Ces deux derniers cas sont presque entièrement des changements de fond.
-   - **Diagnostic de réglage, ce n'est pas un indicateur utilisateur** : tous les paramètres continus ±20 % simultanés donnent 41,6 % de vues modifiées et 5,2 % de plus d'un échange. Paramètres les plus influents : τ, puis les seuils de niveau. `n_base = 4` modifie 34 % des pages, `6` en modifie 16 %. Les réglages étant gelés par empreinte, ce chiffre sert à savoir **où** une recalibration serait délicate, pas à juger la page vue par l'utilisateur.
+   - **Diagnostic de réglage, ce n'est pas un indicateur utilisateur** : tous les paramètres continus ±20 % simultanés donnent 39,2 % de vues modifiées (v4.2 ; 41,6 % en v4.1) et 3,8 % de plus d'un échange. Paramètres les plus influents : τ, puis les seuils de niveau. `n_base = 4` modifie 25 % des pages, `6` en modifie 16 %. Les réglages étant gelés par empreinte, ce chiffre sert à savoir **où** une recalibration serait délicate, pas à juger la page vue par l'utilisateur.
 
    **Bascules de niveau « de justesse »** (T à moins de 0,05 de 0,4 ou 0,7) : gourde, tente, chambre à air. `marges()` les expose, et « Pourquoi cette page ? » les annonce. Pas d'hystérésis : le moteur est sans état, et l'hystérésis masquerait une vraie évolution des données.
 
@@ -316,8 +318,12 @@ Un bloc est **marginal** s'il est à moins de 0,05 de τ, ou s'il est le dernier
 | **Régénération live** (C) | Fonction serverless (clé côté serveur), cache par `(produit, bloc, niveau)`, délai max 4 s | Même validateur. Repli sur le texte pré-généré |
 | **Thèmes d'avis** (S) | Pré-calculés sur les avis de démo | ≥ 3 avis par thème ; liens vers les avis ; étiquette « démo » |
 | **Résumé audio** (S) | Texte pré-généré par niveau, lu par le navigateur | Le même texte est disponible à l'écran |
+| **Résumé « D'après votre visite »** (v4.3) | Pré-généré hors ligne (`npm run ia:generer`) à partir d'un **dossier de faits** (réponses de la fiche choisies par la détection d'historique) | Nombres du dossier seulement ; **seules les phrases du fabricant** peuvent être entre guillemets ; aucun nom absent du dossier ; empreinte du dossier, sinon texte de l'équipe |
+| **Expert produit** (v4.3, question libre) | Consignes uniques : skill `expert-produit`. Serveur local (`/api/expert`), clé côté serveur, sortie JSON `{reponse, conseil, citations, dans_la_fiche}` | **Validateur sur le fond** (`src/ia/verification.ts`) : chaque nombre de la réponse figure **dans une citation, avec la même unité** (un nombre repris de la question est toléré) ; aucune marque ou référence absente de la fiche ; citations retrouvées dans la fiche ; conseil général sans chiffre ni marque, affiché à part ; pas de promesse. Sinon la réponse est écartée et le client voit pourquoi. 16 questions pièges en test |
+| **Lecture adaptée** (v4.4) | Chaque section de la fiche (bénéfices, caractéristiques) **réécrite par l'IA** pour le niveau : « expliquée simplement » (débutant) ou « fiche technique condensée » (expert). Pré-générée (`npm run ia:contenu`, `src/ia/lecture.json`) ; si le cache manque, réécriture en direct (`/api/lecture`). Le niveau vient du moteur ou de l'internaute, jamais de l'IA | Section par section, contre **sa** section d'origine : nombres, noms, citations, pas de promesse ni de nombre écrit en lettres, français non dégradé (accents), et pour le débutant **tout jargon expliqué entre parenthèses**. Section refusée : non réécrite. Empreinte de la fiche |
+| **Tri intelligent des avis** (v4.4) | L'IA lit chaque avis : thèmes, profil de l'auteur, terrain ou sport, points forts et faibles (extraits), utilité 0 à 3 ; synthèse par thème. Le **tri reste déterministe** : utilité + 3 si même niveau + 2 si même terrain + 1 par sujet d'intérêt ; chaque avis affiche pourquoi il est mis en avant | Extraits retrouvés mot pour mot dans l'avis ; étiquettes dans des listes fermées ; synthèse appuyée sur ≥ 2 avis du thème, sans nombre ni nom absent de ces avis. Analyse refusée : étiquettes de l'équipe |
 
-Pas de chatbot. **L'IA ne décide jamais de la mise en page.** Aucune donnée personnelle n'est envoyée.
+**Ce n'est pas un agent conversationnel** : une question, une réponse vérifiée, sans mémoire de conversation. **L'IA ne décide jamais de la mise en page** : le moteur compose seul. Aucune donnée personnelle n'est envoyée (l'historique est simulé et reste dans le navigateur ; la page invite à ne rien écrire de personnel dans la question). Limite assumée : la vérification prouve que chaque chiffre et chaque nom viennent de la fiche, pas qu'une phrase sans chiffre ni nom est juste ; d'où une formulation honnête des badges (« Réponse IA · vérifiée » = sources contrôlées).
 
 ---
 

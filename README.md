@@ -7,11 +7,11 @@ Une seule page produit qui **se recompose** selon le produit et le niveau de l'u
 - pour des chaussettes à 3,79 € : points forts, avis, tests qualité, choix du sport ;
 - pour un vélo gravel à 1 149,99 € : calculateur de taille, pression des pneus, charge maximale, garantie, accessoires cités par le fabricant…
 
-La page change aussi avec le lecteur, **sans jamais lui demander son niveau** : chaque section montre l'essentiel et replie le détail. Ouvrir des détails techniques, ou demander ce que veut dire un mot, fait ajouter par le moteur, en fin de fiche, les cotes par taille ou le lexique.
+La page change aussi avec le lecteur, **sans jamais lui demander son niveau** : chaque section montre l'essentiel et replie le détail. Ouvrir un détail technique, ou demander ce que veut dire un mot, fait ajouter par le moteur les cotes par taille ou le lexique, juste après ce qui l'a déclenché.
 
 ## Équipe
 
-- _à compléter_
+- _à compléter avant le rendu (noms et rôles)_
 
 ## Lancer le projet
 
@@ -38,9 +38,9 @@ npm run build
 | Niveau du défi | Réalisation |
 |---|---|
 | 1. Géométrie variable | La page est **entièrement composée par le moteur** : blocs, ordre et nombre. Trois thèmes (quotidien, polyvalent, technique) choisis par la technicité du produit. Transition animée entre produits et niveaux |
-| 2. UX et écosystème | Calculateur de taille cycliste, avec la règle du fabricant « entre 2 tailles, la plus petite ». Sélecteur de pratique. Pression et charge maximale avec calcul des bagages. Accessoires cités **avec la phrase du fabricant**. Garantie et entretien. Tests qualité |
+| 2. UX et écosystème | Conseil de taille dans le sélecteur ; taille épuisée expliquée avec les coloris où elle existe. Accessoires cités en cartes « + Ajouter » (noms lus dans la phrase du fabricant). « Faire durer votre vélo » : atelier, pièces, reprise (services **démo**). Calculateur de taille cycliste, avec la règle du fabricant « entre 2 tailles, la plus petite ». Sélecteur de pratique. Pression et charge maximale avec calcul des bagages. Garantie et entretien. Tests qualité |
 | 3. Accessibilité | HTML sémantique, lien d'évitement, 100 % clavier, focus visible sur chaque palier. **Contrastes AA testés automatiquement** sur les 3 paliers. Page simplifiée (3 sections), résumé audio, taille du texte, interlignage et police lisible enregistrés localement. Prise en compte de `prefers-reduced-motion` et de `prefers-contrast` |
-| 4. Personnalisation | **Niveau déduit de la lecture** (détails ouverts, questions posées), jamais demandé : le moteur ajoute en fin de fiche les blocs du niveau déduit, sans rien déplacer au-dessus ; réglage de secours dans « Affichage ». **Questions suggérées** dont les réponses sont lues dans la fiche (citations testées mot pour mot). **Conseil de taille** dans le sélecteur de taille, stature mémorisée sur l'appareil. **Question d'usage** (terrain, sport) qui ajuste les conseils. L'écart débutant / expert est garanti par construction. Avis triés par thèmes et par niveau (**avis de démonstration étiquetés**). « Les caractéristiques, en clair » : définition fermée + citation mot pour mot du fabricant, sans aucune promesse inventée |
+| 4. Personnalisation | **Niveau déduit de la lecture** (un détail technique ouvert ou une question posée suffit), jamais demandé : le moteur recompose et le bloc manquant s'insère **juste après ce qui l'a déclenché**, marqué « Ajouté pour vous », avec une annonce « Voir / Annuler » ; rien ne disparaît. Réglage de secours dans « Affichage ». **Questions suggérées** dont les réponses sont lues dans la fiche (citations testées mot pour mot). **Conseil de taille** dans le sélecteur de taille, stature mémorisée sur l'appareil. **Question d'usage** (terrain, sport) qui ajuste les conseils. L'écart débutant / expert est garanti par construction. Avis triés par thèmes et par niveau (**avis de démonstration étiquetés**). « Les caractéristiques, en clair » : définition fermée + citation mot pour mot du fabricant, sans aucune promesse inventée |
 | Transverse | Panneau **« Comment cette page a été composée »** : ce que le moteur a lu, la décision pour chaque bloc et sa raison, les chemins JSON. La provenance est indiquée sous chaque bloc |
 
 ## Le Moteur Caméléon
@@ -50,7 +50,7 @@ Il est déterministe et explicable. Son fonctionnement :
 2. **Cinq axes** sont calculés à partir de ces faits : technicité, engagement, criticité de la taille, cycle de vie, contexte.
 3. **Éligibilité** : un bloc n'est candidat que si une donnée le justifie. Jamais de bloc sans donnée.
 4. **Importance** : chaque bloc candidat reçoit un score.
-5. **Places réservées au niveau**, puis **budget de base** de 5 blocs au-dessus d'un seuil.
+5. **Places réservées au niveau**, puis la **décision de taille** (rendue dans le panneau d'achat, hors budget), puis un **budget de base** de 5 blocs de contenu au-dessus d'un seuil (v4.2).
 
 Les blocs d'achat sont **toujours présents**. Le sélecteur ne propose **que les tailles réellement achetables**. Exemple : sur le vélo, le XXL est marqué « disponible » dans le JSON mais n'a ni magasin ni livraison ; il est donc exclu.
 
@@ -75,8 +75,23 @@ La spécification complète est dans [docs/cahier-des-charges.md](docs/cahier-de
 ## Limites connues
 
 - La justesse du moteur est **testable**, mais pas encore **démontrée** sur des produits inconnus. Le protocole prévoit au moins 3 vrais JSON en aveugle et des juges extérieurs (CDC §5.8).
-- Les textes par niveau sont rédigés par l'équipe à partir des faits. La génération par IA avec validateur (CDC §6) n'est pas branchée.
+- Le moteur décide de la mise en page, l'IA ne fait que réécrire ou lire du contenu. Elle sert à quatre endroits, chacun avec un validateur (CDC §6) : la lecture adaptée au niveau, l'analyse des avis, le résumé « D'après votre visite » et l'expert produit. Les blocs pédagogiques (sensations, glossaire) restent rédigés par l'équipe.
+- L'expert IA n'existe qu'avec le serveur de développement et une clé (`.env.local`, ignoré par git). La vérification prouve l'origine des chiffres, citations et noms, pas la justesse d'une phrase sans chiffre ni nom.
 - Le panier est fictif.
+- Les avis (et leur tri par IA) sont fictifs. La réécriture par IA est vérifiée sur les chiffres, les noms et le jargon, mais une phrase vague ou approximative sans chiffre ni nom peut passer : le texte du fabricant reste toujours consultable. La colonne « Sur un vélo de route, en général » est un repère de l'équipe, pas une donnée produit.
+
+## Feuille de route
+
+Fait dans le prototype : composition déterministe, adaptation au niveau, historique de démo, résumé et expert IA vérifiés, comparaison « Vous venez de la route ? », avis filtrables (démo), journal de mesure local (`docs/plan-de-mesure.md`).
+
+Ce qui demande des données réelles :
+
+1. **Vrais avis** avec le profil déclaré de leur auteur, pour que les filtres « Débutants / Confirmés » aient un sens.
+2. **Prix, stock et compatibilité des accessoires** cités par le fabricant (aujourd'hui seulement des références).
+3. **Services** (atelier, montage, location) : absents des JSON fournis.
+4. **Motifs de retour** (« mauvaise taille ») pour mesurer l'effet du conseil de taille.
+5. **Historique réel** avec consentement explicite, à la place de l'historique simulé.
+6. **Test A/B** décrit dans `docs/plan-de-mesure.md`.
 
 ## Structure
 
@@ -93,3 +108,29 @@ docs/          analyse du défi, cahier des charges, revues
 1. Créer une branche par fonctionnalité : `git checkout -b ma-fonctionnalite`.
 2. Lancer `npm test` avant de pousser. Si le moteur change, modifier **d'abord** `prototype/moteur_v4.py`, puis lancer `npm run golden`.
 3. Ouvrir une Pull Request vers `main`.
+
+## Historique et IA encadrée (démo)
+
+- **Historique simulé, désactivé par défaut** (Affichage → « Personnaliser avec mon historique », ou `?historique=route` / `?historique=tennis`). Aucune vraie donnée n'est lue ni envoyée.
+- **Détection déterministe** (`src/profil/profil.ts`) : réponses déjà ouvertes sur une fiche voisine, mots des recherches, pratique, niveau de départ, taille d'une commande de la même famille. Pas de recommandation d'autres articles. Chaque adaptation affiche son origine.
+- **« D'après votre visite »** remonte en tête les réponses de *cette* fiche qui correspondent, sans les répéter dans les questions suggérées.
+- **IA** (`src/ia/`) : elle reformule seulement le dossier de faits en 2 phrases. `verifier()` exige que chaque nombre et chaque citation figurent dans le dossier, refuse les formules promotionnelles et les textes trop longs, et contrôle l'empreinte du dossier ; sinon le texte de l'équipe s'affiche. Textes en cache (`cache.json`, générés par Gemini avec `npm run ia:generer` ; le modèle est indiqué pour chaque texte), dossiers à jour vérifiés par `src/ia/dossiers.test.ts` (`IA_EXPORT=1` pour les réécrire).
+
+### Lecture adaptée et tri des avis par IA
+
+- **« La fiche, à votre niveau »** : l'IA réécrit chaque section du fabricant pour le niveau de lecture. Le débutant obtient une version « expliquée simplement », avec le jargon expliqué entre parenthèses. L'expert obtient une « fiche technique condensée », avec les chiffres exacts. La bascule est instantanée : le moteur choisit le niveau d'après la lecture, ou l'internaute le choisit avec les trois boutons. Chaque section est revérifiée dans la page contre sa section d'origine (`src/ia/lecture.ts`). Une section refusée n'est pas réécrite, et le texte du fabricant reste accessible sous chaque section.
+- **Avis triés pour vous** : l'IA lit chaque avis (thèmes, profil de l'auteur, terrain, points forts et faibles en extraits exacts, utilité) et rédige une synthèse par thème (`src/ia/avis.ts`). Le tri lui-même est une règle fixe et testée, et chaque avis dit pourquoi il est en tête. Les avis restent fictifs (« Démo »).
+- **Génération** : `npm run ia:contenu` (ou `node scripts/ia-contenu.ts lecture velo-grvl-af debutant`). Rien n'entre dans le cache sans passer la vérification. Les tests `src/ia/contenu.test.ts` contrôlent le cache et les pièges : chiffre inventé, marque, texte sans accents, promesse, jargon non expliqué, extrait d'avis inventé.
+
+### Seconde vie et réparabilité
+
+- **« Faire durer, réparer, transmettre »** (bloc du cycle de vie, produits durables). Il présente une frise Entretenir → Réparer → Revendre → Recycler, où chaque étape dit d'où vient son contenu : phrase de la fiche, repère général de l'équipe ou service de démo. Il affiche aussi une grille de 5 critères inspirée de l'indice de réparabilité. Ce n'est pas un indice officiel : la grille compte simplement ce que la fiche documente. Viennent ensuite les pièces aux standards répandus repérées dans la fiche (BSA, Center Lock, Flat Mount…), avec la phrase du fabricant, et un emplacement « ce modèle en seconde main » à côté du neuf.
+- **Produits peu durables** (chaussettes) : une ligne « Faire durer », avec l'entretien d'après la fiche et la collecte textile en fin de vie.
+
+### Expert IA (questions libres)
+
+- **Skill `expert-produit`** (`.claude/skills/expert-produit/SKILL.md`) : la source unique des consignes. Il répond d'après la seule fiche, cite mot pour mot, dit « la fiche ne le précise pas » plutôt que deviner, et adapte le vocabulaire au niveau. Le même fichier sert au serveur de la page et à Claude Code (`/expert-produit`).
+- **Page** : champ « Demandez à l'expert » sous les questions suggérées. La réponse ne s'affiche que si elle passe `verifierReponse()` (`src/ia/verification.ts`) : chaque nombre prouvé par une citation avec la même unité, aucune marque absente de la fiche, citations retrouvées, conseil général sans chiffre ni marque (affiché à part), pas de promesse. Sinon la page dit qu'elle l'a écartée et pourquoi. 16 questions pièges en test (`src/ia/ia.test.ts`).
+- **Fournisseur** : Gemini (`GEMINI_API_KEY`, offre gratuite de Google AI Studio, modèle `GEMINI_MODELE`, par défaut `gemini-flash-latest`) ou Claude (`ANTHROPIC_API_KEY`). Choisi d'après la clé présente, ou forcé par `IA_FOURNISSEUR=gemini|anthropic`. Mêmes consignes, même vérification.
+- **Serveur** : `POST /api/expert`, en développement seulement (`vite.config.ts` → `server/ia.ts`), sortie JSON structurée. Gemini : nouvel essai puis modèle de secours plus léger si Google est saturé. Claude : `claude-opus-5-5`, effort `low`, consignes et fiche en cache. La clé reste sur la machine (`.env.local` ou variable d'environnement). Sans clé, la page indique que l'expert est indisponible. En offre gratuite, Google peut utiliser les questions pour améliorer ses modèles : à remplacer par un fournisseur sous contrat pour un usage réel.
+- **Scripts** : `npm run ia:fiche velo` (la fiche telle que l'expert la reçoit), `npm run ia:dossiers` puis `npm run ia:generer` (régénère les résumés « D'après votre visite » ; un texte refusé par la vérification n'entre pas dans le cache).

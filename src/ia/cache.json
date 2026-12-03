@@ -1,0 +1,12 @@
+{
+  "route|velo-grvl-af": {
+    "texte": "Pour votre pratique sur les chemins, ce modèle propose « Ce vélo est équipé d'une transmission SRAM APEX mono plateau et 12 vitesses. ». Son poids varie entre 10,50 kg et 10,98 kg selon la taille choisie.",
+    "modele": "gemini-3.5-flash-lite",
+    "empreinte": "33cfb953"
+  },
+  "tennis|chaussettes-rs100": {
+    "texte": "Ce lot contient 3 paires de chaussettes à laver avec un programme délicat. Elles sont conçues pour « le joueur de tennis DEBUTANT souhaitant une chaussette confortable adaptée à sa pratique. »",
+    "modele": "gemini-3.5-flash-lite",
+    "empreinte": "2e91ff6f"
+  }
+}

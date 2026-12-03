@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Mode, Niveau } from "../engine/config";
 import { useFiche } from "../blocks/contexte";
+import { PROFILS } from "../profil/profil";
 
 export type PrefNiveau = "auto" | Niveau;
 type Prefs = { taille: number; interligne: number; lisible: boolean };
@@ -20,8 +21,9 @@ function lire(): Prefs {
   try { return { ...DEFAUT, ...JSON.parse(localStorage.getItem("cameleon-prefs") ?? "{}") }; } catch { return DEFAUT; }
 }
 
-export function Reglages({ pref, setPref, mode, setMode, blocs }: {
+export function Reglages({ pref, setPref, mode, setMode, blocs, historique, setHistorique }: {
   pref: PrefNiveau; setPref: (p: PrefNiveau) => void; mode: Mode; setMode: (m: Mode) => void; blocs: string[];
+  historique: string; setHistorique: (h: string) => void;
 }) {
   const [p, setP] = useState<Prefs>(lire);
   const { produit } = useFiche();
@@ -74,7 +76,7 @@ export function Reglages({ pref, setPref, mode, setMode, blocs }: {
         <span className="hidden sm:inline">Affichage</span>
         <span className="sr-only sm:hidden">Affichage</span>
       </summary>
-      <div className="carte-claire absolute right-0 z-40 mt-2 w-[min(20rem,calc(100vw-2rem))] space-y-5 rounded-xl border p-5 shadow-xl" style={{ borderColor: "var(--bord)" }}>
+      <div className="carte-claire absolute right-0 z-40 mt-2 max-h-[calc(100vh-6rem)] w-[min(20rem,calc(100vw-2rem))] space-y-5 overflow-y-auto rounded-xl border p-5 shadow-xl" style={{ borderColor: "var(--bord)" }}>
         <fieldset>
           <legend className="text-sm font-semibold">Niveau de détail</legend>
           <div className="mt-2 space-y-1">
@@ -105,7 +107,19 @@ export function Reglages({ pref, setPref, mode, setMode, blocs }: {
           </label>
           <label className="flex items-center justify-between gap-3">Police plus lisible <input type="checkbox" checked={p.lisible} onChange={(e) => setP({ ...p, lisible: e.target.checked })} className="h-5 w-5 accent-[#3643BA]" /></label>
         </div>
-        <button type="button" className="lien text-sm" onClick={() => { setP(DEFAUT); setPref("auto"); setMode("standard"); }}>Tout réinitialiser</button>
+        <fieldset>
+          <legend className="text-sm font-semibold">Personnaliser avec mon historique <span className="font-normal discret">· démo</span></legend>
+          <p className="mt-1 text-xs discret">Recherches, fiches vues, commandes. Désactivé par défaut ; ici l'historique est simulé, rien n'est lu ni envoyé.</p>
+          <div className="mt-2 space-y-1">
+            {PROFILS.map((h) => (
+              <label key={h.id} className="flex cursor-pointer gap-3 rounded-lg p-2 hover:bg-gris-fond has-[:checked]:bg-gris-fond">
+                <input type="radio" name="historique" checked={historique === h.id} onChange={() => setHistorique(h.id)} className="mt-1 h-4 w-4 accent-[#3643BA]" />
+                <span><span className="block text-sm font-semibold">{h.id === "aucun" ? "Désactivé" : h.libelle}</span><span className="block text-xs discret">{h.resume}</span></span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <button type="button" className="lien text-sm" onClick={() => { setP(DEFAUT); setPref("auto"); setMode("standard"); setHistorique("aucun"); }}>Tout réinitialiser</button>
       </div>
     </details>
   );

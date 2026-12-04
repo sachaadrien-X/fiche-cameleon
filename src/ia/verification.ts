@@ -20,7 +20,7 @@ export function empreinte(s: string): string {
 
 export const NOMBRE = /\d+(?:[.,]\d+)?/g;
 const normal = (n: string) => String(Number(n.replace(",", ".")));
-const SUPERLATIFS = /(?<![\p{L}])(meilleure?s?|parfaite?s?|parfaitement|imbattables?|incroyables?|id[ée]ale?s?|garantie? à 100 ?%|révolutionnaires?|en toute (?:situation|sécurité|circonstance)s?|en toutes circonstances|quelles? que soi(?:en)?t les conditions|sans aucun (?:effort|risque))(?![\p{L}])/iu;
+const SUPERLATIFS = /(?<![\p{L}])(meilleure?s?|parfaite?s?|parfaitement|imbattables?|incroyables?|id[ée]ale?s?|garantie? à 100 ?%|révolutionnaires?|en toute (?:situation|sécurité|circonstance)s?|en toutes circonstances|quelles? que soi(?:en)?t les conditions|sans aucun (?:effort|risque)|tous (?:les )?terrains)(?![\p{L}])/iu;
 export const LONGUEUR_MAX = 420;
 /** Grands nombres écrits en lettres (« cent soixante ») : ils échapperaient au contrôle des chiffres. */
 const EN_LETTRES = /(?<![\p{L}])(vingt|trente|quarante|cinquante|soixante|quatre-vingts?|cents?|mille)(?![\p{L}])/iu;
@@ -67,7 +67,7 @@ export function casseLisible(t: string): string {
 
 /** Français écrit sans accents ni apostrophes (« Resistance a l usure ») : sortie dégradée du modèle, refusée.
  *  Repère : un mot courant privé de son accent, ou une élision sans apostrophe (« l usure »). */
-const SANS_ACCENT = /(?<![\p{L}])(velos?|resistance|securite|legere?s?|legerete|tres|deja|etre|evit(?:e|es|ent|er|ez|ant)|genes?|gener|renforces?|renforcee?s?|protegent|protege|elasticite|matiere|epouser|epaisse?|regla(?:ge|ble)s?|reglage|modele|conçue?s?|concue?s?|adaptee?s?|equipee?s?|degrade|premiere?|duree|qualite|activite|lavee?s?|pedale?s?|pedalier|systeme|precise?|privilegie|pratique a|grace|apres|derailleur|categorie|stabilite|arret|arrets|arriere|derriere|interieure?|exterieure?|leger|legers|elevee?s?|deuxieme|troisieme|frequente?s?|etanche|etancheite|evacue|evacuation|confortables? a)(?![\p{L}])/iu;
+const SANS_ACCENT = /(?<![\p{L}])(velos?|resistance|securite|legere?s?|legerete|tres|deja|etre|evit(?:e|es|ent|er|ez|ant)|genes?|gener|renforces?|renforcee?s?|protegent|protege|elasticite|matiere|epouser|epaisse?|regla(?:ge|ble)s?|reglage|modele|concue?s?|adaptee?s?|equipee?s?|degrade|premiere?|duree|qualite|activite|lavee?s?|pedale?s?|pedalier|systeme|precise?|privilegie|pratique a|grace|apres|derailleur|categorie|stabilite|arret|arrets|arriere|derriere|interieure?|exterieure?|leger|legers|elevee?s?|deuxieme|troisieme|frequente?s?|etanche|etancheite|evacue|evacuation|confortables? a)(?![\p{L}])/iu;
 export function francaisDegrade(t: string): boolean {
   // Noms en « -ité » écrits « -ite » : simplicite, stabilite, capacite, maniabilite, rigidite…
   if (/(?<![\p{L}])\p{L}{3,}(?:ic|bil|iv|id|ac|al|ar|ur|os|un|er)ites?(?![\p{L}])/u.test(t)) return true;

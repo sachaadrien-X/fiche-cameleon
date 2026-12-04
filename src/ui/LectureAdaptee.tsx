@@ -2,13 +2,15 @@
  * « La fiche, à votre niveau » : le contenu du fabricant RÉÉCRIT par l'IA selon le niveau de lecture.
  * - débutant : chaque section expliquée simplement (jargon expliqué entre parenthèses) ;
  * - expert : fiche technique condensée (spécifications et chiffres exacts) ;
- * - standard : le texte du fabricant, tel quel, dans les blocs de la page.
+ * Sans choix (niveau standard), seuls les deux boutons s'affichent : le texte du fabricant est déjà dans la page.
+ * Recliquer le bouton actif revient au texte du fabricant.
  * Le niveau vient du moteur (signaux de lecture) ou du choix de l'internaute : jamais de l'IA.
  * Textes pré-générés (src/ia/lecture.json) puis revérifiés ici, section par section ; si le cache manque et que
  * le serveur de développement tourne, la réécriture est demandée en direct (/api/lecture) et vérifiée de la même façon.
  */
 import { useEffect, useId, useMemo, useState } from "react";
 import { useFiche } from "../blocks/contexte";
+import { identiteIA } from "../data/produits";
 import { Etiquette } from "../blocks/commun";
 import type { Niveau } from "../engine/config";
 import cache from "../ia/lecture.json";
@@ -16,7 +18,7 @@ import { cleLecture, lectureVerifiee, sections, texteSections, type EntreeLectur
 import { empreinte } from "../ia/verification";
 import { noter } from "../mesure/journal";
 
-const CHOIX: [Niveau, string][] = [["debutant", "Expliquée simplement"], ["neutre", "Standard"], ["expert", "Version technique"]];
+const CHOIX: [Niveau, string][] = [["debutant", "Expliquée simplement"], ["expert", "Version technique"]];
 const VISIBLES = 4;
 
 export function LectureAdaptee({ choisir }: { choisir: (n: Niveau) => void }) {
@@ -35,7 +37,7 @@ export function LectureAdaptee({ choisir }: { choisir: (n: Niveau) => void }) {
   useEffect(() => {
     if (!n || enCache || direct[cle]) return;
     setDirect((d) => ({ ...d, [cle]: "attente" }));
-    fetch("/api/lecture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ produit: produit.id, niveau: n }) })
+    fetch("/api/lecture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...identiteIA(produit), niveau: n }) })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((r: { modele: string; sections: EntreeLecture["sections"] }) =>
         setDirect((d) => ({ ...d, [cle]: { modele: r.modele, sections: r.sections, empreinte: empreinte(texteSections(src)) } })))
@@ -54,13 +56,12 @@ export function LectureAdaptee({ choisir }: { choisir: (n: Niveau) => void }) {
       <h2 id={`${id}-t`} className="titre-chapitre">
         {n === "debutant" ? "Expliquée simplement" : n === "expert" ? "Fiche technique condensée" : "Lire cette fiche autrement"}
       </h2>
-      <div role="radiogroup" aria-label="Niveau de lecture de la fiche" className="mt-4 flex flex-wrap gap-2">
+      <div role="group" aria-label="Niveau de lecture de la fiche" className="mt-4 flex flex-wrap gap-2">
         {CHOIX.map(([k, lib]) => (
-          <button key={k} type="button" role="radio" aria-checked={niveau === k} className="choix" onClick={() => choisir(k)}>{lib}</button>
+          <button key={k} type="button" aria-pressed={niveau === k} className="choix" onClick={() => choisir(niveau === k ? "neutre" : k)}>{lib}</button>
         ))}
+        {n && <button type="button" className="lien min-h-[44px] px-2 text-sm" onClick={() => choisir("neutre")}>Revenir au texte du fabricant</button>}
       </div>
-
-      {!n && <p className="mt-4 text-sm discret">Le texte du fabricant s'affiche tel quel dans la page. Choisissez une autre lecture : l'IA réécrit chaque section pour ce niveau, puis la page vérifie chaque réécriture avant de l'afficher.</p>}
       {n && !lecture && (
         <p className="mt-4 text-sm discret" role="status">
           {vivant === "attente" ? "Réécriture en cours…" : "Réécriture indisponible pour le moment : le texte du fabricant reste affiché dans la page."}

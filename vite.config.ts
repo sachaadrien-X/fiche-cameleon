@@ -11,50 +11,25 @@ function expertIA(): Plugin {
   return {
     name: "expert-ia",
     configureServer(server) {
-      let enCours = 0;
-      server.middlewares.use("/api/expert", async (req, res) => {
-        const repondre = (code: number, corps: object) => { res.statusCode = code; res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(corps)); };
-        if (req.method !== "POST") return repondre(405, { erreur: "méthode" });
-        if (enCours >= 2) return repondre(429, { erreur: "occupé" });
-        let corps = "";
-        for await (const morceau of req) { corps += morceau; if (corps.length > 4000) return repondre(413, { erreur: "trop long" }); }
-        enCours++;
-        try {
-          const { produit, question, niveau } = JSON.parse(corps);
-          const q = String(question ?? "").trim().slice(0, 300);
-          if (!q) return repondre(400, { erreur: "question vide" });
-          const { demander } = await import("./server/ia.ts");
-          repondre(200, await demander(String(produit), q, ["debutant", "neutre", "expert"].includes(niveau) ? niveau : "neutre"));
-        } catch (e) {
-          const m = (e as Error).message ?? "";
-          const sansCle = /api.?key|auth|credential|401|403/i.test(m);
-          server.config.logger.warn(`[expert-ia] ${m}`);
-          repondre(sansCle ? 503 : 502, { erreur: sansCle ? "indisponible" : m === "refus" ? "refus" : "erreur" });
-        } finally {
-          enCours = Math.max(0, enCours - 1);
-        }
-      });
-      // Lecture adaptée en direct (quand src/ia/lecture.json manque ou est périmé) : POST /api/lecture {produit, niveau}.
-      server.middlewares.use("/api/lecture", async (req, res) => {
-        const repondre = (code: number, corps: object) => { res.statusCode = code; res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(corps)); };
-        if (req.method !== "POST") return repondre(405, { erreur: "méthode" });
-        if (enCours >= 2) return repondre(429, { erreur: "occupé" });
-        let corps = "";
-        for await (const morceau of req) { corps += morceau; if (corps.length > 1000) return repondre(413, { erreur: "trop long" }); }
-        enCours++;
-        try {
-          const { produit, niveau } = JSON.parse(corps);
-          if (!["debutant", "expert"].includes(niveau)) return repondre(400, { erreur: "niveau" });
-          const { reecrire } = await import("./server/ia.ts");
-          repondre(200, await reecrire(String(produit), niveau));
-        } catch (e) {
-          const m = (e as Error).message ?? "";
-          server.config.logger.warn(`[lecture-ia] ${m}`);
-          repondre(/api.?key|auth|credential|401|403/i.test(m) ? 503 : 502, { erreur: "indisponible" });
-        } finally {
-          enCours = Math.max(0, enCours - 1);
-        }
-      });
+      // Même code que les fonctions Vercel (server/vercel.ts) : limites, produits importés, erreurs.
+      for (const nom of ["expert", "resume", "lecture", "assistant"] as const) {
+        server.middlewares.use(`/api/${nom}`, async (req, res) => {
+          if (req.method !== "POST") { res.statusCode = 405; return res.end(); }
+          let corps = "";
+          for await (const morceau of req) { corps += morceau; if (corps.length > 400_000) { res.statusCode = 413; return res.end(); } }
+          try {
+            const { route } = await import("./server/vercel.ts");
+            const r = await route(nom)(new Request(`http://local/api/${nom}`, { method: "POST", body: corps, headers: { "x-forwarded-for": req.socket.remoteAddress ?? "" } }));
+            res.statusCode = r.status;
+            res.setHeader("Content-Type", "application/json");
+            res.end(await r.text());
+          } catch (e) {
+            server.config.logger.warn(`[${nom}] ${(e as Error).message}`);
+            res.statusCode = 502;
+            res.end(JSON.stringify({ erreur: "indisponible" }));
+          }
+        });
+      }
     },
   };
 }

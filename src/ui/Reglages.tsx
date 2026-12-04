@@ -6,10 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import type { Mode, Niveau } from "../engine/config";
 import { useFiche } from "../blocks/contexte";
 import { PROFILS } from "../profil/profil";
+import { changerPrefs, DEFAUT, usePrefs, type Prefs } from "./affichage";
 
 export type PrefNiveau = "auto" | Niveau;
-type Prefs = { taille: number; interligne: number; lisible: boolean };
-const DEFAUT: Prefs = { taille: 16, interligne: 1.5, lisible: false };
 const NIVEAUX: { id: PrefNiveau; lib: string; aide: string }[] = [
   { id: "auto", lib: "Automatique", aide: "La fiche s'adapte à ce que vous ouvrez." },
   { id: "debutant", lib: "Explications simples", aide: "Moins de jargon, plus de repères." },
@@ -17,25 +16,15 @@ const NIVEAUX: { id: PrefNiveau; lib: string; aide: string }[] = [
   { id: "expert", lib: "Détails techniques", aide: "Composants et cotes affichés d'emblée." },
 ];
 
-function lire(): Prefs {
-  try { return { ...DEFAUT, ...JSON.parse(localStorage.getItem("cameleon-prefs") ?? "{}") }; } catch { return DEFAUT; }
-}
-
 export function Reglages({ pref, setPref, mode, setMode, blocs, historique, setHistorique }: {
   pref: PrefNiveau; setPref: (p: PrefNiveau) => void; mode: Mode; setMode: (m: Mode) => void; blocs: string[];
   historique: string; setHistorique: (h: string) => void;
 }) {
-  const [p, setP] = useState<Prefs>(lire);
+  const p = usePrefs();
+  const setP = (x: Prefs) => changerPrefs(x);
   const { produit } = useFiche();
   const [parle, setParle] = useState<"arret" | "lecture" | "pause">("arret");
   const ref = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    const r = document.documentElement.style;
-    r.setProperty("--taille-base", `${p.taille}px`);
-    r.setProperty("--interligne", String(p.interligne));
-    document.body.classList.toggle("police-lisible", p.lisible);
-    localStorage.setItem("cameleon-prefs", JSON.stringify(p));
-  }, [p]);
   useEffect(() => () => speechSynthesis?.cancel(), [produit]);
   // Fermeture par Échap et clic extérieur.
   useEffect(() => {

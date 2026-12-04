@@ -1,0 +1,7 @@
+# Jamais envoyé à Vercel : secrets, dépendances, builds locaux, captures.
+.env
+.env.*
+node_modules
+dist
+captures
+.DS_Store

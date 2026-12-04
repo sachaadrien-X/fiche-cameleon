@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { PRODUITS, THEMES_AVIS } from "../data/produits";
 import lectureCache from "./lecture.json";
 import avisCache from "./avis-ia.json";
+import resumeCache from "./resume.json";
+import { ficheTexte } from "./fiche";
+import { cleResume, resumeVerifie, verifierResume, type EntreeResume } from "./resume";
 import { cleLecture, lectureVerifiee, sections, verifierSection, type EntreeLecture } from "./lecture";
 import { analyseVerifiee, trier, verifierAnalyse, verifierSynthese, type Analyse, type AvisSource, type EntreeAvis } from "./avis";
 
@@ -69,4 +72,19 @@ describe("avis : tri", () => {
   });
   it("sans analyse : ordre d'origine conservé", () =>
     expect(trier(avis, null, { niveau: "neutre", usage: null, themes: [] }).map((x) => x.avis.id)).toEqual(["a", "b", "c"]));
+});
+
+describe("résumé du produit à la demande", () => {
+  for (const p of PRODUITS) for (const n of ["debutant", "neutre", "expert"] as const) {
+    it(`${p.id} ${n} : à jour et vérifié`, () =>
+      expect(resumeVerifie(ficheTexte(p.raw), (resumeCache as Record<string, EntreeResume>)[cleResume(p.id, n)], n), "npm run ia:contenu resume").not.toBeNull());
+  }
+  const f = ficheTexte(velo.raw);
+  const base = { points: ["Freins à disque hydrauliques de 160 mm.", "Cadre en aluminium.", "Poids du vélo complet à 10,88 kg en taille M."], citations: ["Poids du vélo complet à 10,88 kg en taille M"] };
+  it("accepte un résumé fidèle", () => expect(verifierResume(base, f).ok).toBe(true));
+  it("refuse un chiffre inventé", () => expect(verifierResume({ ...base, points: [...base.points, "Pèse 9 kg."] }, f).ok).toBe(false));
+  it("refuse une promesse", () => expect(verifierResume({ ...base, points: [...base.points, "Idéal sur tous les terrains."] }, f).ok).toBe(false));
+  it("refuse une citation inventée", () => expect(verifierResume({ ...base, citations: ["Le vélo le plus léger du marché"] }, f).ok).toBe(false));
+  it("refuse un prix", () => expect(verifierResume({ ...base, points: [...base.points, "Vendu 3 €."] }, f).ok).toBe(false));
+  it("débutant : refuse le jargon non expliqué", () => expect(verifierResume({ ...base, points: [...base.points, "Cassette 11/44."] }, f, "debutant").ok).toBe(false));
 });

@@ -22,6 +22,14 @@ export function ficheTexte(raw: Raw): string {
   if (benef.length) champ("Bénéfices", benef.join("\n"));
   const fn = (raw.functionalities ?? []).map((f: Raw) => `### ${propre(f.functionalityTitle)}\n${propre(f.functionalityValue)}`);
   if (fn.length) out.push(`## Caractéristiques\n${fn.join("\n")}`);
+  // Repères structurés de la fiche (« type de montage : sans vis fournies », « charge maximale : 110 kg »), regroupés par type.
+  const reperes = new Map<string, string[]>();
+  for (const s of (Array.isArray(raw.structurationValues) ? raw.structurationValues : []) as Raw[]) {
+    const t = propre(s.structurationTypeLabel), v = propre(s.structurationValueLabel);
+    if (!t || !v || /^non concern/i.test(v)) continue;
+    if (!(reperes.get(t) ?? []).includes(v)) reperes.set(t, [...(reperes.get(t) ?? []), v]);
+  }
+  if (reperes.size) champ("Repères", [...reperes].map(([t, v]) => `${t} : ${v.join(", ")}`).join("\n"));
   champ("Tests", raw.labTests);
   const g = propre(raw.guarantee).split("\n").filter((l) => !/^\d+$/.test(l)).join(" ");
   const ans = Number(String(raw.guarantee ?? "").trim());

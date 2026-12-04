@@ -80,7 +80,8 @@ const ACCENTS: Record<string, string> = {
 };
 /** Codes de gamme en majuscules (« rs 100 » → « RS 100 »), sans toucher aux mots courants. */
 export function libelleProduit(t: string): string {
-  return t.replace(/\b([a-z]{2,4})\s(\d{2,4})\b/g, (_m, a: string, n: string) => `${a.toUpperCase()} ${n}`);
+  // Mot entier seulement : « vélo 500 » ne doit pas devenir « véLO 500 » (\b ignore les lettres accentuées).
+  return t.replace(/(?<!\p{L})([a-z]{2,4})\s(\d{2,4})\b/gu, (m, a: string, n: string) => (/^(velo|lot|de|du|pour)$/.test(a) ? m : `${a.toUpperCase()} ${n}`));
 }
 
 /**

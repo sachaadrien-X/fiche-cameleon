@@ -6,14 +6,15 @@
   "description": "Nuit de l'Info 2026 — défi Decathlon : fiche produit caméléon (prototype non officiel)",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p . && vite build",
+    "build": "npm run api && tsc -p . && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "golden": "python3 -I prototype/export_golden.py",
     "ia:dossiers": "IA_EXPORT=1 vitest run src/ia/dossiers.test.ts",
-    "ia:generer": "node scripts/ia-generer.ts",
+    "ia:generer": "IA_ATTENDRE=1 node scripts/ia-generer.ts",
     "ia:fiche": "node scripts/fiche.ts",
-    "ia:contenu": "node scripts/ia-contenu.ts"
+    "ia:contenu": "IA_ATTENDRE=1 node scripts/ia-contenu.ts",
+    "api": "rolldown -c scripts/api.config.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

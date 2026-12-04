@@ -1,16 +1,19 @@
 import { type ComponentType, Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { noter } from "./mesure/journal";
 import { LectureAdaptee } from "./ui/LectureAdaptee";
+import { Assistant } from "./ui/Assistant";
+import { BoutonImporter } from "./ui/Importer";
 import { flushSync } from "react-dom";
-import { PRODUITS, type Produit } from "./data/produits";
+import { PRODUITS, estImporte, tousProduits, trouverProduit, type Produit } from "./data/produits";
 import { composer, palierTheme } from "./engine/engine";
 import { type Mode, type Niveau } from "./engine/config";
 import { skuAchetable } from "./engine/adapter";
 import { FicheCtx, lignes, type Selection, type Signal } from "./blocks/contexte";
 import * as T from "./blocks/transaction";
+import { RepliCtx } from "./blocks/commun";
 import * as B from "./blocks/blocs";
 import { Pourquoi } from "./ui/Pourquoi";
-import { Reglages, type PrefNiveau } from "./ui/Reglages";
+import type { PrefNiveau } from "./ui/Reglages";
 import { Questions } from "./ui/Questions";
 import { LIBELLES } from "./ui/libelles";
 import { VotreVisite } from "./ui/VotreVisite";
@@ -26,7 +29,7 @@ type Annonce = { blocs: string[]; niveau: Niveau; cle: number };
 
 function idDepuisUrl(): string {
   const m = location.pathname.match(/^\/produit\/([^/]+)/);
-  return m && PRODUITS.some((p) => p.id === m[1]) ? m[1] : PRODUITS[0].id;
+  return m && trouverProduit(m[1]) ? m[1] : PRODUITS[0].id;
 }
 
 /** Transition douce entre produits (F1.2), désactivée si l'utilisateur réduit les animations. */
@@ -58,7 +61,7 @@ function lirePref(): PrefNiveau {
 
 export default function App() {
   const [id, setId] = useState(idDepuisUrl);
-  const produit = PRODUITS.find((p) => p.id === id)!;
+  const produit = trouverProduit(id) ?? PRODUITS[0];
   const [pref, setPref] = useState<PrefNiveau>(lirePref);
   const [mode, setMode] = useState<Mode>("standard");
   const [historique, setHistorique] = useState(lireHistorique);
@@ -103,7 +106,7 @@ export default function App() {
   function changerProduit(nid: string, pousser = true) {
     if (pousser) history.pushState(null, "", `/produit/${nid}`);
     transition(() => {
-      const p = PRODUITS.find((x) => x.id === nid)!;
+      const p = trouverProduit(nid) ?? PRODUITS[0];
       setId(nid);
       setSelection(selectionInitiale(p));
       setContexte(null);
@@ -131,6 +134,9 @@ export default function App() {
   // Règle de présentation (pas de sélection) : les blocs de référence technique passent après les avis,
   // pour que la page parle d'abord d'usage. Le moteur choisit QUOI afficher ; cet ordre ne change rien à ce choix.
   const contenu = enReference(composition.page.slice(5).filter((b) => !DANS_ACHAT.has(b) && !ajoutes.includes(b)));
+  // L'essentiel ouvert : les ESSENTIELS blocs de contenu les mieux notés par le moteur ; les autres, repliés.
+  const score = (b: string) => composition.trace.find((l) => l.bloc === b)?.score ?? 0;
+  const essentiels = new Set([...EN_TETE, ...contenu.filter((b) => !REFERENCE.has(b) && !EN_TETE.has(b)).sort((x, y) => score(y) - score(x)).slice(0, ESSENTIELS)]);
   const ajoutsApres = (ancre: string) => ajouts.filter((x) => x.ancre === ancre);
   const ajoutsEnTete = ajouts.filter((x) => !contenu.includes(x.ancre)); // nés des questions ou du panneau d'achat
   const accroche = lignes(produit.raw.catchline);
@@ -148,7 +154,7 @@ export default function App() {
             <div className="flex items-center gap-1 sm:gap-3">
               <nav aria-label="Produits de démonstration">
                 <ul className="flex gap-1">
-                  {PRODUITS.map((p) => (
+                  {tousProduits().filter((p) => !estImporte(p.id) || p.id === id).map((p) => (
                     <li key={p.id}>
                       <a href={`/produit/${p.id}`} aria-current={p.id === id ? "page" : undefined}
                         onClick={(e) => { e.preventDefault(); if (p.id !== id) changerProduit(p.id); }}
@@ -159,9 +165,7 @@ export default function App() {
                   ))}
                 </ul>
               </nav>
-              <Reglages pref={pref} setPref={(p) => { setPref(p); reinitialiserLecture(); }}
-                mode={mode} setMode={setMode} blocs={contenu.map((b) => LIBELLES[b] ?? b)}
-                historique={historique} setHistorique={changerHistorique} />
+              <BoutonImporter ouvrir={changerProduit} />
             </div>
           </div>
         </header>
@@ -184,6 +188,12 @@ export default function App() {
                 {accroche.map((l) => <p key={l} className="first:font-semibold [&+p]:mt-2">{l}</p>)}
               </div>
             )}
+            {estImporte(produit.id) && (
+              <p className="mb-6 rounded-lg bg-gris-fond px-4 py-3 text-sm">
+                <strong>Fiche importée</strong> depuis la page publique Decathlon{produit.raw._import?.le ? ` le ${new Date(produit.raw._import.le).toLocaleDateString("fr-FR")}` : ""}, puis composée par le même moteur.
+                {" "}Pas d'avis de démonstration pour ce produit. <a href={String(produit.raw._import?.source ?? "https://www.decathlon.fr/")} target="_blank" rel="noopener noreferrer" className="lien">Voir la fiche d'origine</a>
+              </p>
+            )}
             <VotreVisite desactiver={() => changerHistorique("aucun")} />
             <Questions />
             <LectureAdaptee choisir={(n) => { setPref(n); reinitialiserLecture(); }} />
@@ -192,7 +202,7 @@ export default function App() {
               const C = BLOCS[b];
               return C ? (
                 <Fragment key={b}>
-                  <C />
+                  <RepliCtx.Provider value={!essentiels.has(b)}><C /></RepliCtx.Provider>
                   {ajoutsApres(b).map((x) => <BlocAjoute key={x.bloc} bloc={x.bloc} retirer={() => setAjouts((a) => a.filter((y) => y.bloc !== x.bloc))} />)}
                 </Fragment>
               ) : null;
@@ -200,6 +210,9 @@ export default function App() {
             <Pourquoi pref={pref} ajoutes={ajoutes} />
           </div>
         </main>
+
+        <Assistant pref={pref} choisirNiveau={(n) => { setPref(n); reinitialiserLecture(); }} mode={mode} setMode={setMode}
+          blocs={[...new Set([...contenu, ...enReference(composer(produit.faits, niveau, "standard").page.slice(5).filter((b) => !DANS_ACHAT.has(b)))])]} affiches={contenu} />
 
         {annonce && <Toast key={annonce.cle} annonce={annonce} fermer={() => setAnnonce(null)}
           annuler={() => { setPref("neutre"); reinitialiserLecture(); }} />}
@@ -262,10 +275,15 @@ function BlocAjoute({ bloc, retirer }: { bloc: string; retirer: () => void }) {
   );
 }
 
+const ESSENTIELS = 2;
+/** Ce que le fabricant recommande d'ajouter : toujours ouvert et en tête du contenu, quand le moteur le retient. */
+const EN_TETE = new Set(["AccessoiresCites"]);
 const REFERENCE = new Set(["Composants", "SpecsParTaille", "CaracteristiquesBrutes"]);
 /** Ordre stable : on garde l'ordre du moteur, la référence technique est simplement déplacée en fin de page. */
 function enReference(blocs: string[]): string[] {
-  return [...blocs.filter((b) => !REFERENCE.has(b)), ...blocs.filter((b) => REFERENCE.has(b))];
+  const enTete = blocs.filter((b) => EN_TETE.has(b));
+  const reste = blocs.filter((b) => !EN_TETE.has(b));
+  return [...enTete, ...reste.filter((b) => !REFERENCE.has(b)), ...reste.filter((b) => REFERENCE.has(b))];
 }
 
 /** Annonce visible dans l'écran : ce qui vient d'être ajouté, avec « Voir » et « Annuler ». */

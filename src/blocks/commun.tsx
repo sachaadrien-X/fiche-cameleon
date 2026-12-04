@@ -1,4 +1,4 @@
-import { type ReactNode, useContext, useState } from "react";
+import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 import { OrigineCtx, type Signal, useFiche } from "./contexte";
 
 export type Provenance = { type: "json" | "calcule" | "demo" | "equipe"; detail: string };
@@ -55,6 +55,18 @@ export function Divulgation({ libelle, libelleOuvert, signal, ouvert, children, 
   );
 }
 
+/**
+ * Repli décidé par la page à partir du moteur : les blocs les mieux notés restent ouverts (l'essentiel),
+ * les autres se présentent comme des menus à déplier. C'est de la présentation : le moteur choisit toujours
+ * QUELS blocs figurent sur la page, rien n'est retiré.
+ */
+export const RepliCtx = createContext<boolean>(false);
+
+/** Ouvre un chapitre replié avant d'y emmener l'internaute (liens internes, questions, annonces). */
+export function ouvrirBloc(id: string) {
+  dispatchEvent(new CustomEvent("ouvrir-bloc", { detail: id }));
+}
+
 /** Un chapitre de la fiche : un titre, l'essentiel en surface, le détail à la demande. */
 export function Chapitre({ id, surtitre, titre, children, details, libelleDetails = "Détails techniques", signal = "technique", ouvert, sources }: {
   id: string;
@@ -68,19 +80,51 @@ export function Chapitre({ id, surtitre, titre, children, details, libelleDetail
   sources?: Provenance[];
 }) {
   const { niveau } = useFiche();
+  const replie = useContext(RepliCtx);
+  const [deplie, setDeplie] = useState(!replie);
+  useEffect(() => {
+    if (!replie) return;
+    const viser = (cible: string | null) => { if (cible === id || cible === `bloc-${id}`) setDeplie(true); };
+    const evt = (e: Event) => viser((e as CustomEvent<string>).detail);
+    const hash = () => viser(decodeURIComponent(location.hash.slice(1)));
+    hash();
+    addEventListener("ouvrir-bloc", evt);
+    addEventListener("hashchange", hash);
+    return () => { removeEventListener("ouvrir-bloc", evt); removeEventListener("hashchange", hash); };
+  }, [replie, id]);
+
+  const corps = (
+    <>
+      <div className="mt-4">{children}</div>
+      {details && (
+        <Divulgation libelle={libelleDetails} signal={signal ?? undefined}
+          ouvert={ouvert ?? (niveau === "expert" && signal === "technique")} className="mt-3">
+          {details}
+        </Divulgation>
+      )}
+      {sources?.length ? <Sources sources={sources} /> : null}
+    </>
+  );
   return (
     <OrigineCtx.Provider value={id}>
-      <section id={`bloc-${id}`} aria-labelledby={`titre-${id}`} data-bloc={id} className="chapitre">
-        {surtitre && <p className="surtitre mb-2">{surtitre}</p>}
-        <h2 id={`titre-${id}`} tabIndex={-1} className="titre-chapitre outline-none">{titre}</h2>
-        <div className="mt-4">{children}</div>
-        {details && (
-          <Divulgation libelle={libelleDetails} signal={signal ?? undefined}
-            ouvert={ouvert ?? (niveau === "expert" && signal === "technique")} className="mt-3">
-            {details}
-          </Divulgation>
+      <section id={`bloc-${id}`} aria-labelledby={`titre-${id}`} data-bloc={id} data-replie={replie || undefined} className="chapitre">
+        {replie ? (
+          <details className="chapitre-replie" open={deplie} onToggle={(e) => setDeplie((e.currentTarget as HTMLDetailsElement).open)}>
+            <summary>
+              <span className="min-w-0">
+                {surtitre && <span className="surtitre mb-1 block">{surtitre}</span>}
+                <h2 id={`titre-${id}`} className="titre-chapitre">{titre}</h2>
+              </span>
+            </summary>
+            {deplie && <div className="apparition">{corps}</div>}
+          </details>
+        ) : (
+          <>
+            {surtitre && <p className="surtitre mb-2">{surtitre}</p>}
+            <h2 id={`titre-${id}`} tabIndex={-1} className="titre-chapitre outline-none">{titre}</h2>
+            {corps}
+          </>
         )}
-        {sources?.length ? <Sources sources={sources} /> : null}
       </section>
     </OrigineCtx.Provider>
   );

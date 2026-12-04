@@ -23,3 +23,5 @@ venv/
 
 # Captures d'écran de revue
 captures/
+.vercel
+.env*

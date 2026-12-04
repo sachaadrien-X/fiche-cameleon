@@ -192,54 +192,54 @@
     ]
   },
   "chaussettes-rs100|debutant": {
-    "modele": "gemini-3.5-flash-lite",
+    "modele": "openai/gpt-oss-120b",
     "empreinte": "649c6a8f",
     "sections": [
       {
         "id": "b0",
-        "titre": "Résistance accrue",
-        "texte": "Le talon et la pointe sont renforcés pour offrir plus de résistance à l'usage."
+        "titre": "Résistance au frottement",
+        "texte": "Le talon et la pointe sont renforcés, ce qui diminue l'usure du tissu et prolonge la durée de vie de la chaussette."
       },
       {
         "id": "b1",
-        "titre": "Moins d'irritations",
-        "texte": "Les renforts bouclettes sur les zones de frottement et le confort du coton limitent les risques d'irritation."
+        "titre": "Réduction des irritations",
+        "texte": "Des renforts en bouclettes sur les zones de frottement limitent les irritations, tandis que le coton apporte une sensation douce sur la peau."
       },
       {
         "id": "b2",
-        "titre": "Bon maintien",
-        "texte": "La chaussette est formée pour épouser le pied et sa bonne élasticité aide à la maintenir."
+        "titre": "Maintien et élasticité",
+        "texte": "La forme de la chaussette épouse le pied et l'élasthanne (fil extensible) assure une bonne élasticité pour un maintien stable."
       },
       {
         "id": "f0",
-        "titre": "Le confort de la bouclette",
-        "texte": "La bouclette apporte plus d'épaisseur avec plus de matière pour plus de confort et de résistance sous le talon, les orteils et la plante des pieds."
+        "titre": "Confort renforcé au niveau du pied",
+        "texte": "Le tissu en bouclette (tissu épais et moelleux) sous le talon, les orteils et la plante ajoute de la résistance et amortit les pressions, ce qui rend la chaussette plus confortable et durable."
       }
     ]
   },
   "chaussettes-rs100|expert": {
-    "modele": "gemini-3.6-flash",
+    "modele": "openai/gpt-oss-120b",
     "empreinte": "649c6a8f",
     "sections": [
       {
         "id": "b0",
-        "titre": "Résistance aux frottements",
-        "texte": "Renforts : talon et pointe · Propriétés : résistance accrue aux frottements"
+        "titre": "Renfort talon et pointe",
+        "texte": "renforts"
       },
       {
         "id": "b1",
-        "titre": "Limitation des irritations",
-        "texte": "Matériaux : coton · Structure : renforts bouclettes · Zones : zones de frottement · Propriétés : confort"
+        "titre": "Renforts bouclettes anti-irritation",
+        "texte": "coton"
       },
       {
         "id": "b2",
-        "titre": "Ergonomie et maintien",
-        "texte": "Matériaux : élasthanne · Propriétés : bonne élasticité · Ergonomie : chaussette formée pour le pied"
+        "titre": "Élasticité grâce à l'élasthanne",
+        "texte": "élasthanne"
       },
       {
         "id": "f0",
-        "titre": "Spécifications de la bouclette",
-        "texte": "Structure : tissu plus épais en bouclette · Localisation : sous le talon, sous les orteils, plante des pieds · Propriétés : résistance, confort · Produit : chaussette de sport Artengo"
+        "titre": "Bouclette épaissie sous talon, orteils, plante",
+        "texte": "tissu plus épais"
       }
     ]
   }

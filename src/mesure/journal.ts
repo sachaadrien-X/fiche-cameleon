@@ -6,7 +6,7 @@
 import { useSyncExternalStore } from "react";
 
 export type TypeEvenement =
-  | "ajout_panier" | "taille_choisie" | "adaptation" | "expert_affichee" | "expert_ecartee" | "expert_sans_reponse" | "historique" | "lecture_ia";
+  | "ajout_panier" | "taille_choisie" | "adaptation" | "expert_affichee" | "expert_ecartee" | "expert_sans_reponse" | "historique" | "lecture_ia" | "resume_ia" | "question_vocale" | "assistant";
 export type Evenement = { t: number; type: TypeEvenement; produit: string; detail?: string };
 
 const MAX = 50;
@@ -32,4 +32,7 @@ export const LIBELLE_EVENEMENT: Record<TypeEvenement, string> = {
   expert_sans_reponse: "Expert indisponible ou refus",
   historique: "Historique de démo changé",
   lecture_ia: "Fiche réécrite par IA pour le niveau",
+  resume_ia: "Résumé IA demandé",
+  question_vocale: "Question posée à la voix",
+  assistant: "Page adaptée par l'assistant",
 };

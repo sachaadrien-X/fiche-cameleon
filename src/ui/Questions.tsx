@@ -4,6 +4,7 @@ import { useFiche } from "../blocks/contexte";
 import { Etiquette } from "../blocks/commun";
 import { questions, type Question } from "./suggestions";
 import { Expert } from "./Expert";
+import { ResumeIA } from "./ResumeIA";
 import { casseLisible } from "../ia/verification";
 
 export function Questions() {
@@ -50,6 +51,7 @@ export function Questions() {
           </div>
         )}
       </div>
+      <ResumeIA />
       <Expert />
     </section>
   );

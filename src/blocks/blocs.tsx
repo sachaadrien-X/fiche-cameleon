@@ -3,6 +3,7 @@
  * Chaque bloc n'affiche que des faits de l'adaptateur ou des données étiquetées.
  * Les blocs du groupe « taille » sont rendus dans le panneau d'achat (voir transaction.tsx).
  */
+import { PHOTOS_ACCESSOIRES } from "../data/photos-accessoires";
 import { useId, useMemo, useState } from "react";
 import { v } from "../engine/adapter";
 import { THEMES_AVIS } from "../data/produits";
@@ -111,13 +112,19 @@ export function AccessoiresCites() {
     <Chapitre id="AccessoiresCites" surtitre="Pour aller avec" titre="Ce que le fabricant recommande"
       libelleDetails="Pourquoi ces accessoires ?" signal={null}
       details={<ul className="space-y-3">{citations.map((c) => <li key={c} className="citation">« {c} »</li>)}</ul>}
-      sources={[{ type: "json", detail: produit.faits.refs_citees.chemin }, { type: "equipe", detail: "noms lus dans la phrase du fabricant, sans promesse de compatibilité au-delà" }]}>
+      sources={[{ type: "json", detail: produit.faits.refs_citees.chemin }, { type: "equipe", detail: "noms lus dans la phrase du fabricant, sans promesse de compatibilité au-delà ; photos relevées sur la page produit publique de chaque référence (src/data/photos-accessoires.ts)" }]}>
       <ul className="grid gap-3 sm:grid-cols-3">
         {refs.map(([r, c]) => {
           const ok = ajoutes.includes(r);
           return (
             <li key={r} className="flex flex-col justify-between gap-4 rounded-lg border p-4" style={{ borderColor: "var(--bord)" }}>
               <div>
+                <div className="mb-3 flex aspect-square items-center justify-center overflow-hidden rounded-md bg-gris-fond">
+                  {PHOTOS_ACCESSOIRES[r]
+                    ? <img src={`${PHOTOS_ACCESSOIRES[r].url}?format=auto&quality=70&f=320x320`} alt={nomAccessoire(c, r)} width={320} height={320}
+                        className="h-full w-full object-contain mix-blend-multiply" />
+                    : <p className="px-3 text-center text-xs discret">Photo indisponible : cette référence n'a plus de page produit.</p>}
+                </div>
                 <p className="font-semibold leading-snug">{nomAccessoire(c, r)}</p>
                 <p className="mt-1 text-xs discret">Réf. {r}</p>
               </div>

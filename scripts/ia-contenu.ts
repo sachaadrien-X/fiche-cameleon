@@ -6,7 +6,8 @@
  * Une section, une analyse ou une synthèse refusée par la vérification n'est pas écrite (la page garde le texte d'origine).
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { FICHIERS, analyserAvis, avisDemo, brut, reecrire } from "../server/ia.ts";
+import { FICHIERS, analyserAvis, avisDemo, brut, fiche, reecrire, resumerProduit } from "../server/ia.ts";
+import { cleResume, verifierResume, type EntreeResume, type NiveauResume } from "../src/ia/resume.ts";
 import { cleLecture, sections, texteSections, verifierSection, type EntreeLecture, type NiveauLecture, type SectionReecrite } from "../src/ia/lecture.ts";
 import { empreinteAvis, verifierAnalyse, verifierSynthese, type Analyse, type EntreeAvis } from "../src/ia/avis.ts";
 import { empreinte } from "../src/ia/verification.ts";
@@ -15,10 +16,23 @@ const url = (f: string) => new URL(`../src/ia/${f}`, import.meta.url);
 const charger = <T>(f: string): Record<string, T> => { try { return JSON.parse(readFileSync(url(f), "utf8")); } catch { return {}; } };
 const lecture = charger<EntreeLecture>("lecture.json");
 const avisIA = charger<EntreeAvis>("avis-ia.json");
-const seul = process.argv[2]; // « lecture » ou « avis » pour ne refaire qu'une partie
+const resumes = charger<EntreeResume>("resume.json");
+const seul = process.argv[2]; // « lecture », « avis » ou « resume » pour ne refaire qu'une partie
 
 const produitSeul = process.argv[3], niveauSeul = process.argv[4];
 for (const produit of Object.keys(FICHIERS).filter((p) => !produitSeul || p === produitSeul)) {
+  if (seul === "resume") {
+    for (const niveau of (["debutant", "neutre", "expert"] as NiveauResume[]).filter((n) => !niveauSeul || n === niveauSeul)) {
+      try {
+        const r = await resumerProduit(produit, niveau);
+        const v = verifierResume(r, fiche(produit), niveau);
+        if (!v.ok) { delete resumes[cleResume(produit, niveau)]; console.warn(`✗ résumé ${produit} ${niveau} : ${v.problemes.join(" ; ")}\n  ${JSON.stringify(r.points)}`); continue; }
+        resumes[cleResume(produit, niveau)] = { ...r, empreinte: empreinte(fiche(produit)) };
+        console.log(`✓ résumé ${produit} ${niveau} (${r.modele})`);
+      } catch (e) { console.error(`✗ résumé ${produit} ${niveau} : ${(e as Error).message}`); process.exitCode = 1; }
+    }
+    continue;
+  }
   if (seul !== "avis") for (const niveau of (["debutant", "expert"] as NiveauLecture[]).filter((n) => !niveauSeul || n === niveauSeul)) {
     const src = sections(brut(produit));
     try {
@@ -68,3 +82,4 @@ for (const produit of Object.keys(FICHIERS).filter((p) => !produitSeul || p === 
 }
 writeFileSync(url("lecture.json"), JSON.stringify(lecture, null, 2) + "\n");
 writeFileSync(url("avis-ia.json"), JSON.stringify(avisIA, null, 2) + "\n");
+writeFileSync(url("resume.json"), JSON.stringify(resumes, null, 2) + "\n");

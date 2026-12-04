@@ -19,6 +19,7 @@ describe("libellés lisibles", () => {
     expect(phrase("ROUES ALUMINIUM ADAPTEES A LA PRATIQUE OFFROAD", raw)).toBe("Roues aluminium adaptées à la pratique offroad");
     expect(phrase("TRANSMISSION SRAM APEX 1x12 VITESSES", raw)).toBe("Transmission SRAM Apex 1x12 vitesses");
     expect(libelleProduit("Chaussettes de sport hautes rs 100 blanche lot de 3")).toBe("Chaussettes de sport hautes RS 100 blanche lot de 3");
+    expect(libelleProduit("Porte-bidon vélo 500 Noir")).toBe("Porte-bidon vélo 500 Noir");
   });
   it("terrains : 4 groupes, chacun couvert par un contexte du vélo", () => {
     const ctx = PRODUITS.find((p) => p.id === "velo-grvl-af")!.faits.contextes.valeur;

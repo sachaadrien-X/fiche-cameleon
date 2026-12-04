@@ -211,6 +211,45 @@ body.police-lisible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Chapitre replié : un menu à déplier, le titre reste lisible et cliquable en entier. */
+.chapitre-replie > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.chapitre-replie > summary::-webkit-details-marker {
+  display: none;
+}
+.chapitre-replie > summary::after {
+  content: "";
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+  color: var(--lien);
+}
+.chapitre-replie[open] > summary::after {
+  transform: rotate(-135deg);
+}
+.chapitre-replie > summary:hover .titre-chapitre {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.chapitre-replie > summary:focus-visible {
+  outline: 2px solid var(--lien);
+  outline-offset: 4px;
+}
+.chapitre[data-replie] {
+  padding-block: 1.25rem;
+}
+
 .accordeon > summary {
   list-style: none;
   display: flex;
@@ -398,4 +437,17 @@ body.police-lisible {
   .puce {
     border-width: 2px;
   }
+}
+
+/* Micro en écoute : visible sans dépendre de la couleur seule (anneau + pulsation). */
+.micro-actif {
+  background: var(--lien);
+  color: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lien) 35%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .micro-actif { animation: pulsation-micro 1.2s ease-in-out infinite; }
+}
+@keyframes pulsation-micro {
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--lien) 15%, transparent); }
 }

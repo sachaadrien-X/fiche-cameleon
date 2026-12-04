@@ -1,0 +1,95 @@
+{
+  "velo-grvl-af|neutre": {
+    "points": [
+      "Vélo gravel à cadre aluminium 6061 et fourche carbone, pesant 10,88 kg en taille M.",
+      "Équipé d'une transmission SRAM Apex 1x12 vitesses avec un plateau de 40T et une cassette de 11/44T.",
+      "Freins à disque hydrauliques SRAM Apex D1 avec des disques de 160mm à l'avant et à l'arrière.",
+      "Compatibilité pneus de 45mm de section, espace disponible jusqu'à 50mm sur cadre et fourche.",
+      "Charge utilisateur + chargement limitée à 110 kg pour toutes les tailles."
+    ],
+    "citations": [
+      "poids du vélo complet à 10,88 kg en taille M",
+      "pneus jusqu'à 50mm de section",
+      "Ne pas dépasser le poids maximal cycliste + équipement de 110 Kg"
+    ],
+    "modele": "qwen/qwen3.8-27b",
+    "empreinte": "a9be6b20"
+  },
+  "chaussettes-rs100|debutant": {
+    "points": [
+      "Lot de 3 paires de chaussettes hautes composées à 79,0 % de coton.",
+      "Renforts talon et pointe et bouclettes (mousse) réduisent les frottements.",
+      "Pour un usage faible en badminton, tennis ou padel, lavage délicat conseillé."
+    ],
+    "citations": [
+      "Talon et pointe renforcés pour plus de résistance.",
+      "Renforts bouclettes sur les zones de frottement. Confort du coton.",
+      "Chaussette formée pour épouser le pied."
+    ],
+    "modele": "qwen/qwen3.8-27b",
+    "empreinte": "ea4489a2"
+  },
+  "chaussettes-rs100|neutre": {
+    "points": [
+      "Chaussettes de sport hautes (mi-mollet) en coton (79.0%), vendues en lot de 3 paires.",
+      "Conçues pour une pratique à intensité faible, adaptées aux débuts et tous niveaux.",
+      "Renforts bouclettes sous talon, orteils et plante pour limiter les irritations et frottements.",
+      "Fabrication testée en laboratoire (abrasion, lavages) et sur le terrain, garantie d'un an."
+    ],
+    "citations": [
+      "Vendues en lot de 3 paires.",
+      "Talon et pointe renforcés pour plus de résistance.",
+      "Laver avant la première utilisation."
+    ],
+    "modele": "qwen/qwen3.8-27b",
+    "empreinte": "ea4489a2"
+  },
+  "chaussettes-rs100|expert": {
+    "points": [
+      "Composition textile de 79.0% de Coton, 1.0% d'Élasthanne, 2.0% de Polyamide et 18.0% de Polyester.",
+      "Structure avec des renforts sur les talons et les pointes, et une bouclette sur la plante du pied.",
+      "Hauteur de la tige mi-mollet avec une épaisseur de chaussette fine.",
+      "Vendues en lot de 3 paires, avec une durée de garantie de 1 an."
+    ],
+    "citations": [
+      "Talon et pointe renforcés pour plus de résistance.",
+      "chaussettes: 79.0% Coton, 1.0% Élasthanne, 2.0% Polyamide, 18.0% Polyester",
+      "hauteur de la chaussette : mi-mollet"
+    ],
+    "modele": "qwen/qwen3.8-27b",
+    "empreinte": "ea4489a2"
+  },
+  "velo-grvl-af|debutant": {
+    "points": [
+      "Ce vélo de gravel possède un cadre en aluminium et une fourche en carbone.",
+      "Il est équipé d'une transmission mono plateau (un seul plateau de vitesses à l'avant) et de freins à disque hydrauliques (freins actionnés par du liquide).",
+      "Le poids maximum autorisé pour l'utilisateur et son équipement est de 110 kg.",
+      "Les pneus sont montés en chambre à air avec une possibilité de les passer en tubeless (pneus sans chambre à air avec du liquide préventif)."
+    ],
+    "citations": [
+      "Vélo gravel SRAM Apex 1x12v, GRVL AF Beige",
+      "Tubeless ready (kit non fourni)",
+      "Ne pas dépasser le poids maximal cycliste + équipement de 110 Kg"
+    ],
+    "modele": "gemini-3.5-flash-lite",
+    "empreinte": "a9be6b20"
+  },
+  "velo-grvl-af|expert": {
+    "points": [
+      "Transmission SRAM Apex 1x12 avec mono plateau 40T et cassette 11-44T.",
+      "Roues alu 28 rayons, jantes 31,4mm x 19mm, tubeless ready.",
+      "Pneus Hutchinson Touareg 700x45C, compatibilité pneus jusqu'à 50mm.",
+      "Poids de 10,88 kg en taille M, charge maximale 110 kg.",
+      "Cadre Alu 6061 double épaisseur (1870 g en M) et fourche carbone."
+    ],
+    "citations": [
+      "Transmission SRAM APEX 12 vitesses",
+      "Cassette SRAM APEX XPLR PG-1231 - 12S - 11/44T",
+      "31,4mm",
+      "Hauteur de jante 19mm",
+      "Tubeless ready"
+    ],
+    "modele": "qwen/qwen3.8-27b",
+    "empreinte": "a9be6b20"
+  }
+}

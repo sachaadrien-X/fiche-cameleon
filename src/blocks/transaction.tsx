@@ -7,7 +7,7 @@ import { noter } from "../mesure/journal";
 import { nombre, skuAchetable, v } from "../engine/adapter";
 import { recommanderTaille } from "../engine/engine";
 import { fmtPrix, useFiche } from "./contexte";
-import { Divulgation, Etiquette } from "./commun";
+import { Divulgation, Etiquette, ouvrirBloc } from "./commun";
 import { garantieTexte, libelleProduit } from "./savoir";
 
 type Sku = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -85,7 +85,7 @@ export function TitrePrixNote() {
         <p className="mt-2 text-sm">
           <span aria-hidden="true">★ </span><strong>{r.notation.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}</strong>
           <span className="discret">/5 · </span>
-          {avisSurPage ? <a href="#bloc-AvisParThemes" className="lien">{r.count.toLocaleString("fr-FR")} avis</a> : <span className="discret">{r.count.toLocaleString("fr-FR")} avis</span>}
+          {avisSurPage ? <a href="#bloc-AvisParThemes" className="lien" onClick={() => ouvrirBloc("AvisParThemes")}>{r.count.toLocaleString("fr-FR")} avis</a> : <span className="discret">{r.count.toLocaleString("fr-FR")} avis</span>}
         </p>
       )}
       {prix !== null && (

@@ -341,7 +341,14 @@ Sans clé, la page fonctionne : résumés et lecture adaptée sont pré-génér�
 
 ## 16. Équipe et travail en commun
 
-**Équipe** : _à compléter avant le rendu (noms et rôles)._
+**Équipe**
+
+| Membre | Rôle |
+|---|---|
+| **Sacha ADRIEN** | Développement, cahier des charges, conception du moteur et de l'IA, vidéo de présentation |
+| **Helios NOIRY** | Développement, cahier des charges, conception du moteur et de l'IA, vidéo de présentation |
+
+Projet réalisé à deux, à parts égales : nous avons codé ensemble et rédigé ensemble le cahier des charges et la documentation.
 
 **Contribuer**
 

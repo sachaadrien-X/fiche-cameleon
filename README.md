@@ -3,9 +3,9 @@
 > Nuit de l'Info 2026 · défi Decathlon « La Description Produit Caméléon (Smart description) »
 > **Prototype non officiel** : projet étudiant, sans lien avec Decathlon. Les données inventées sont marquées « Démo ».
 
-[![Vidéo de présentation (1 min 57)](docs/images/affiche.jpg)](video/fiche-cameleon-presentation.mp4)
+[![Vidéo de présentation (1 min 57)](docs/images/affiche.jpg)](https://github.com/sachaadrien-X/fiche-cameleon/raw/main/video/fiche-cameleon-presentation.mp4)
 
-**▶ [Voir la vidéo de présentation](video/fiche-cameleon-presentation.mp4)** (1 min 57, MP4) · **🌐 Site en ligne : https://fiche-cameleon.vercel.app** ([chaussettes RS 100](https://fiche-cameleon.vercel.app/produit/chaussettes-rs100) · [vélo gravel GRVL AF](https://fiche-cameleon.vercel.app/produit/velo-grvl-af)) · **Code : https://github.com/sachaadrien-X/fiche-cameleon**
+**▶ [Télécharger la vidéo de présentation](https://github.com/sachaadrien-X/fiche-cameleon/raw/main/video/fiche-cameleon-presentation.mp4)** (1 min 57, MP4, 14 Mo) · **🌐 Site en ligne : https://fiche-cameleon.vercel.app** ([chaussettes RS 100](https://fiche-cameleon.vercel.app/produit/chaussettes-rs100) · [vélo gravel GRVL AF](https://fiche-cameleon.vercel.app/produit/velo-grvl-af)) · **Code : https://github.com/sachaadrien-X/fiche-cameleon**
 
 ---
 

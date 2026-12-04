@@ -78,7 +78,7 @@ export function Expert() {
       <form onSubmit={demander} className="flex flex-wrap items-end gap-3">
         <label htmlFor={`${id}-q`} className="w-full text-sm font-semibold">Une autre question ? Demandez à l'expert</label>
         <input id={`${id}-q`} value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={300} autoComplete="off"
-          placeholder={produit.faits.pression.valeur ? "ex. Puis-je monter des garde-boue ?" : "ex. Est-ce qu'elles conviennent au padel ?"}
+          placeholder={produit.id === "velo-grvl-af" ? "ex. Puis-je monter des garde-boue ?" : produit.id === "chaussettes-rs100" ? "ex. Est-ce qu'elles conviennent au padel ?" : "ex. Comment l'entretenir ?"}
           className="champ min-w-0 flex-1" aria-describedby={`${id}-aide`} />
         {dictee && (
           <button type="button" onClick={ecouter} aria-pressed={micro === "ecoute"}

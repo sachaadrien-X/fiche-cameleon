@@ -1,12 +1,12 @@
-# Met à jour le site https://fiche-cameleon.vercel.app à chaque envoi sur main.
+# Met à jour le site https://fiche-cameleon.vercel.app, sur demande (onglet Actions → « Run workflow »).
+# Pour le lancer à chaque envoi sur main, ajouter « push: branches: [main] » sous « on: »
+# une fois le secret VERCEL_TOKEN ajouté au dépôt.
 # Vercel construit le site comme lors d'un déploiement depuis l'ordinateur (npm run build).
 # Seul secret : VERCEL_TOKEN (clé Vercel, ajoutée dans GitHub par le propriétaire du dépôt).
 # Les identifiants ci-dessous ne sont pas secrets : ils désignent l'équipe et le projet Vercel.
 name: Déploiement Vercel
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:

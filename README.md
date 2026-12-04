@@ -13,10 +13,11 @@ La page change aussi avec le lecteur, **sans jamais lui demander son niveau** : 
 
 ## Mise en ligne (Vercel)
 
-- Le site statique (`dist/`) et trois fonctions : `/api/expert`, `/api/resume`, `/api/lecture`. Elles sont générées par `npm run api` (rolldown) depuis `server/api/*.ts` dans `api/*.js`, avec la fiche, les avis de démo et les consignes embarqués ; `npm run build` les régénère.
+- Le site statique (`dist/`) et quatre fonctions : `/api/expert`, `/api/resume`, `/api/lecture`, `/api/assistant`. Elles sont générées par `npm run api` (rolldown) depuis `server/api/*.ts` dans `api/*.js`, avec la fiche, les avis de démo et les consignes embarqués ; `npm run build` les régénère.
 - La clé d'IA est une variable d'environnement secrète du projet Vercel (`GROQ_API_KEY`, éventuellement `GEMINI_API_KEY` en secours), jamais dans la page ni dans le dépôt. `.vercelignore` exclut `.env*`.
 - Limite par visiteur : 12 demandes toutes les 10 minutes et par instance, pour ne pas épuiser le quota gratuit ; au-delà, la page le dit clairement. Résumés et lecture adaptée sont pré-générés : ils fonctionnent même sans clé.
-- Republier : `npx vercel deploy --prod`.
+- **Mise à jour automatique** : chaque envoi sur `main` du dépôt GitHub redéploie le site (`.github/workflows/deploy.yml`, secret `VERCEL_TOKEN` du dépôt). À la main : `npx vercel deploy --prod`.
+- Code source : https://github.com/sachaadrien-X/fiche-cameleon
 
 ## Équipe
 

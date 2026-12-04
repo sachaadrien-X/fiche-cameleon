@@ -1,0 +1,41 @@
+# Met à jour le site https://fiche-cameleon.vercel.app à chaque envoi sur main.
+# Vercel construit le site comme lors d'un déploiement depuis l'ordinateur (npm run build).
+# Seul secret : VERCEL_TOKEN (clé Vercel, ajoutée dans GitHub par le propriétaire du dépôt).
+# Les identifiants ci-dessous ne sont pas secrets : ils désignent l'équipe et le projet Vercel.
+name: Déploiement Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploiement-production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_x65HFJOEAhK2pjjdupvLs73h
+      VERCEL_PROJECT_ID: prj_4jSZUtJLr4VbPuXOrGDgygaHVs2U
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier la présence de la clé
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Le secret VERCEL_TOKEN manque : gh secret set VERCEL_TOKEN --repo sachaadrien-X/fiche-cameleon"
+            exit 1
+          fi
+      - name: Déployer en production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
